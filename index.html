@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Radar Hub — Weekly Self-Hosted AI &amp; Automation Leaderboard</title>
+  <meta name="description" content="Live GitHub-tracked directory and weekly growth leaderboard of 24+ self-hosted AI, local LLM, RAG, and workflow automation tools that replace expensive SaaS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Radar Hub — Self-Hosted AI &amp; Automation Leaderboard">
+  <meta property="og:description" content="Track open-source AI &amp; automation tools with live GitHub stars, licenses, and exact SaaS subscriptions they replace.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <h1 id="site-title">AI Radar Hub</h1>
+          <p class="subtitle">Self-hosted AI, local LLM &amp; automation tools — live GitHub stats, zero hype.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge" id="updated-badge">Updated: —</span>
+        <a class="cta-link" href="#starter-pack">Starter Pack</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-card" aria-label="Overview">
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Tracked Open Tools</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-stars">0</span>
+          <span class="stat-label">Combined GitHub Stars</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-categories">0</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-showing">0</span>
+          <span class="stat-label">Matching Current Filter</span>
+        </div>
+      </div>
+      <p class="intro-note">
+        Built for builders replacing $50–$200/mo SaaS stacks with self-hosted open-source alternatives.
+        Auto-refreshed weekly via GitHub Actions + public GitHub metrics.
+      </p>
+    </section>
+
+    <section class="controls" aria-label="Filter and sort tools">
+      <label class="field">
+        <span class="field-label">Search (tool, SaaS replaced, or keyword)</span>
+        <input type="search" id="search-input" placeholder="n8n, Zapier, Ollama, RAG, Docker, MCP..." autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Category</span>
+        <select id="category-select">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Sort by</span>
+        <select id="sort-select">
+          <option value="score-desc">Momentum Score (High → Low)</option>
+          <option value="stars-desc">GitHub Stars (High → Low)</option>
+          <option value="name-asc">Name (A → Z)</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="chip-bar" id="category-chips" role="group" aria-label="Quick category filter"></div>
+
+    <section class="table-section">
+      <div tabindex="0" role="region" aria-labelledby="radar-caption" class="table-wrapper">
+        <table id="radar-table">
+          <caption id="radar-caption">Weekly Self-Hosted AI &amp; Automation Leaderboard</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Category</th>
+              <th scope="col">GitHub Stars</th>
+              <th scope="col">Momentum</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">License</th>
+              <th scope="col">Why it's worth a look</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody id="tools-tbody"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No matching tools found. Try clearing your search or switching category.</p>
+    </section>
+
+    <section class="cta-grid" id="starter-pack" aria-label="Resources and sponsorship">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <h2 id="gumroad-title">Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
+        <p id="gumroad-desc">Skip the Docker &amp; webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.</p>
+        <a class="button-primary" id="gumroad-link" href="https://gumroad.com/" target="_blank" rel="noopener noreferrer">Get the $9 Starter Pack →</a>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">Open Directory · Weekly Refresh</span>
+        <h2>Submit a Tool or Sponsor Top Row</h2>
+        <p>Missing a fast-growing self-hosted AI repo, or want your dev tool pinned in next week's leaderboard snapshot? Open a quick submission or reach out directly.</p>
+        <a class="button-secondary" id="submit-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Submit a Tool / Sponsor →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Open static directory updated weekly from live GitHub metrics.</p>
+      <p>Edit <code>data/site-config.json</code> &amp; <code>data/catalog.json</code> to customize.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
