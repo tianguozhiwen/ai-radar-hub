@@ -1,0 +1,74 @@
+{
+  "n8n-io/n8n": {
+    "2026-12-26": 215571
+  },
+  "langgenius/dify": {
+    "2026-12-26": 163725
+  },
+  "ollama/ollama": {
+    "2026-12-26": 191433
+  },
+  "open-webui/open-webui": {
+    "2026-12-26": 162103
+  },
+  "microsoft/playwright": {
+    "2026-12-26": 103463
+  },
+  "mendableai/firecrawl": {
+    "2026-12-26": 224076
+  },
+  "unclecode/crawl4ai": {
+    "2026-12-26": 89438
+  },
+  "browser-use/browser-use": {
+    "2026-12-26": 124374
+  },
+  "langflow-ai/langflow": {
+    "2026-12-26": 157509
+  },
+  "infiniflow/ragflow": {
+    "2026-12-26": 95906
+  },
+  "Mintplex-Labs/anything-llm": {
+    "2026-12-26": 69613
+  },
+  "BerriAI/litellm": {
+    "2026-12-26": 66109
+  },
+  "qdrant/qdrant": {
+    "2026-12-26": 36192
+  },
+  "activepieces/activepieces": {
+    "2026-12-26": 26313
+  },
+  "windmill-labs/windmill": {
+    "2026-12-26": 19263
+  },
+  "coollabsio/coolify": {
+    "2026-12-26": 68682
+  },
+  "pocketbase/pocketbase": {
+    "2026-12-26": 61608
+  },
+  "nocodb/nocodb": {
+    "2026-12-26": 65837
+  },
+  "FlowiseAI/Flowise": {
+    "2026-12-26": 55622
+  },
+  "vllm-project/vllm": {
+    "2026-12-26": 99616
+  },
+  "ggml-org/llama.cpp": {
+    "2026-12-26": 140735
+  },
+  "RooCodeInc/Roo-Code": {
+    "2026-12-26": 24217
+  },
+  "cline/cline": {
+    "2026-12-26": 72363
+  },
+  "supabase/supabase": {
+    "2026-12-26": 116379
+  }
+}
