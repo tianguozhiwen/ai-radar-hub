@@ -2,9 +2,14 @@
   "siteTitle": "AI Radar Hub",
   "siteUrl": "https://tianguozhiwen.github.io/ai-radar-hub/",
   "gumroadUrl": "https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack",
+  "gumroadUtm": "utm_source=ai-radar-hub&utm_medium=leaderboard&utm_campaign=starter-pack",
   "gumroadTitle": "Self-Hosted AI & Automation Starter Pack ($9)",
   "gumroadDescription": "Skip the Docker & webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.",
   "gumroadCta": "Get the $9 Starter Pack →",
   "submitUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new",
-  "submitCta": "Submit a Tool / Sponsor →"
+  "submitCta": "Submit a Tool / Sponsor →",
+  "analytics": {
+    "goatcounterCode": "airadarhub",
+    "cloudflareToken": ""
+  }
 }
