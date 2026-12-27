@@ -183,6 +183,7 @@ main {
 }
 
 .intro-card {
+  container-type: inline-size;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.85rem;
@@ -218,6 +219,48 @@ main {
   margin: 0;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.hero-cta {
+  margin-block-start: 0.95rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 1rem;
+  align-items: center;
+}
+
+.hero-cta-copy {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.hero-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-cta-more {
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@container (min-width: 640px) {
+  .hero-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .hero-cta-actions {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
 }
 
 .controls {

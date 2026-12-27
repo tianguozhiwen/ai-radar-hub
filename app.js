@@ -20,6 +20,9 @@ const els = {
   gumroadTitle: document.getElementById("gumroad-title"),
   gumroadDesc: document.getElementById("gumroad-desc"),
   gumroadLink: document.getElementById("gumroad-link"),
+  gumroadHeroLink: document.getElementById("gumroad-hero-link"),
+  headerCtaLink: document.querySelector(".header-meta .cta-link"),
+  heroDetailsLink: document.getElementById("hero-details-link"),
   submitLink: document.getElementById("submit-link"),
 };
 
@@ -245,7 +248,15 @@ async function loadConfig() {
     const cfg = await res.json();
     if (cfg.gumroadTitle) els.gumroadTitle.textContent = cfg.gumroadTitle;
     if (cfg.gumroadDescription) els.gumroadDesc.textContent = cfg.gumroadDescription;
-    if (cfg.gumroadUrl) els.gumroadLink.href = appendUtm(cfg.gumroadUrl, cfg.gumroadUtm);
+    if (cfg.gumroadUrl) {
+      els.gumroadLink.href = appendUtm(cfg.gumroadUrl, cfg.gumroadUtm);
+      if (els.gumroadHeroLink) {
+        const heroUtm = cfg.gumroadUtm
+          ? cfg.gumroadUtm.replace("utm_medium=leaderboard", "utm_medium=hero-cta")
+          : "utm_source=ai-radar-hub&utm_medium=hero-cta&utm_campaign=starter-pack";
+        els.gumroadHeroLink.href = appendUtm(cfg.gumroadUrl, heroUtm);
+      }
+    }
     if (cfg.gumroadCta) els.gumroadLink.textContent = cfg.gumroadCta;
     if (cfg.submitUrl) els.submitLink.href = cfg.submitUrl;
     if (cfg.submitCta) els.submitLink.textContent = cfg.submitCta;
@@ -291,8 +302,26 @@ els.sort.addEventListener("change", (e) => {
 });
 
 els.gumroadLink.addEventListener("click", () => {
-  trackEvent("click-gumroad-starter-pack", "Gumroad Starter Pack CTA");
+  trackEvent("click-gumroad-starter-pack", "Gumroad Starter Pack CTA (Footer)");
 });
+
+if (els.gumroadHeroLink) {
+  els.gumroadHeroLink.addEventListener("click", () => {
+    trackEvent("click-gumroad-hero-cta", "Gumroad Starter Pack CTA (Hero)");
+  });
+}
+
+if (els.headerCtaLink) {
+  els.headerCtaLink.addEventListener("click", () => {
+    trackEvent("click-header-starter-pack", "Header Starter Pack Jump");
+  });
+}
+
+if (els.heroDetailsLink) {
+  els.heroDetailsLink.addEventListener("click", () => {
+    trackEvent("click-hero-whats-inside", "Hero What's Inside Jump");
+  });
+}
 
 els.submitLink.addEventListener("click", () => {
   trackEvent("click-submit-sponsor", "Submit a Tool / Sponsor CTA");
