@@ -64,12 +64,75 @@ function injectStructuredData(tools) {
   document.head.appendChild(script);
 }
 
-function setCategory(cat) {
+function slugify(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "item";
+}
+
+function appendUtm(rawUrl, utmQuery) {
+  if (!rawUrl || !utmQuery) return rawUrl;
+  try {
+    const url = new URL(rawUrl);
+    const params = new URLSearchParams(utmQuery);
+    params.forEach((value, key) => {
+      if (!url.searchParams.has(key)) {
+        url.searchParams.set(key, value);
+      }
+    });
+    return url.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
+function initAnalytics(analytics) {
+  if (!analytics || typeof analytics !== "object") return;
+
+  const gcCode = String(analytics.goatcounterCode ?? "").trim();
+  if (gcCode && /^[a-z0-9-]+$/i.test(gcCode) && !document.getElementById("gc-analytics")) {
+    const gcScript = document.createElement("script");
+    gcScript.id = "gc-analytics";
+    gcScript.async = true;
+    gcScript.src = "https://gc.zgo.at/count.js";
+    gcScript.setAttribute("data-goatcounter", `https://${gcCode}.goatcounter.com/count`);
+    document.head.appendChild(gcScript);
+  }
+
+  const cfToken = String(analytics.cloudflareToken ?? "").trim();
+  if (cfToken && /^[a-z0-9-]+$/i.test(cfToken) && !document.getElementById("cf-analytics")) {
+    const cfScript = document.createElement("script");
+    cfScript.id = "cf-analytics";
+    cfScript.defer = true;
+    cfScript.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cfScript.setAttribute("data-cf-beacon", JSON.stringify({ token: cfToken }));
+    document.head.appendChild(cfScript);
+  }
+}
+
+function trackEvent(eventPath, title) {
+  const safePath = String(eventPath ?? "").replace(/^\/+/, "");
+  if (!safePath) return;
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({
+      path: safePath,
+      title: String(title ?? safePath).slice(0, 200),
+      event: true,
+    });
+  }
+}
+
+function setCategory(cat, track = false) {
   state.category = cat;
   els.category.value = cat;
   els.chips.querySelectorAll("button.chip").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.category === cat));
   });
+  if (track) {
+    trackEvent(`filter-category-${slugify(cat)}`, `Category Filter: ${cat}`);
+  }
   render();
 }
 
@@ -84,7 +147,7 @@ function populateCategories(tools) {
   allBtn.dataset.category = "all";
   allBtn.setAttribute("aria-pressed", "true");
   allBtn.textContent = `All (${tools.length})`;
-  allBtn.addEventListener("click", () => setCategory("all"));
+  allBtn.addEventListener("click", () => setCategory("all", true));
   els.chips.appendChild(allBtn);
 
   categories.forEach((cat) => {
@@ -101,7 +164,7 @@ function populateCategories(tools) {
     chip.dataset.category = cat;
     chip.setAttribute("aria-pressed", "false");
     chip.textContent = `${cat} (${count})`;
-    chip.addEventListener("click", () => setCategory(cat));
+    chip.addEventListener("click", () => setCategory(cat, true));
     els.chips.appendChild(chip);
   });
 
@@ -165,8 +228,8 @@ function render() {
           <td class="note-cell">${escapeHtml(tool.note)}</td>
           <td>
             <div class="links-cell">
-              <a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer">Site ↗</a>
-              ${tool.github_url ? `<a href="${escapeHtml(tool.github_url)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
+              <a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" data-track-tool="${escapeHtml(tool.name)}" data-track-kind="site">Site ↗</a>
+              ${tool.github_url ? `<a href="${escapeHtml(tool.github_url)}" target="_blank" rel="noopener noreferrer" data-track-tool="${escapeHtml(tool.name)}" data-track-kind="github">GitHub</a>` : ""}
             </div>
           </td>
         </tr>
@@ -182,10 +245,11 @@ async function loadConfig() {
     const cfg = await res.json();
     if (cfg.gumroadTitle) els.gumroadTitle.textContent = cfg.gumroadTitle;
     if (cfg.gumroadDescription) els.gumroadDesc.textContent = cfg.gumroadDescription;
-    if (cfg.gumroadUrl) els.gumroadLink.href = cfg.gumroadUrl;
+    if (cfg.gumroadUrl) els.gumroadLink.href = appendUtm(cfg.gumroadUrl, cfg.gumroadUtm);
     if (cfg.gumroadCta) els.gumroadLink.textContent = cfg.gumroadCta;
     if (cfg.submitUrl) els.submitLink.href = cfg.submitUrl;
     if (cfg.submitCta) els.submitLink.textContent = cfg.submitCta;
+    initAnalytics(cfg.analytics);
   } catch {
     // Keep default HTML fallback copy
   }
@@ -218,12 +282,28 @@ els.search.addEventListener("input", (e) => {
 });
 
 els.category.addEventListener("change", (e) => {
-  setCategory(e.target.value);
+  setCategory(e.target.value, true);
 });
 
 els.sort.addEventListener("change", (e) => {
   state.sort = e.target.value;
   render();
+});
+
+els.gumroadLink.addEventListener("click", () => {
+  trackEvent("click-gumroad-starter-pack", "Gumroad Starter Pack CTA");
+});
+
+els.submitLink.addEventListener("click", () => {
+  trackEvent("click-submit-sponsor", "Submit a Tool / Sponsor CTA");
+});
+
+els.tbody.addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-track-tool]");
+  if (!link) return;
+  const toolName = link.dataset.trackTool;
+  const kind = link.dataset.trackKind || "site";
+  trackEvent(`click-tool-${slugify(toolName)}-${slugify(kind)}`, `${toolName} (${kind})`);
 });
 
 init();

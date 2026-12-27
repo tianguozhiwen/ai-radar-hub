@@ -32,3 +32,17 @@ python3 scripts/update_radar.py
 ## Connect Your Gumroad & Submission Links
 
 Edit [data/site-config.json](data/site-config.json) once your Gumroad product URL and GitHub repo URL are live.
+
+## Free Privacy-Friendly Analytics (Zero Cookies)
+
+Both trackers are optional and disabled by default (zero third-party requests while empty). Configure either or both in [data/site-config.json](data/site-config.json) under `analytics`:
+
+1. **GoatCounter (Recommended — tracks pageviews + outbound CTA clicks):**
+   - Sign up for a free site at `https://www.goatcounter.com` (e.g. `tianguo.goatcounter.com`).
+   - Put `"goatcounterCode": "tianguo"` into `data/site-config.json`.
+   - Automatically tracks `click-gumroad-starter-pack`, `click-submit-sponsor`, `click-tool-<name>-site`, `click-tool-<name>-github`, and `filter-category-<cat>`.
+2. **Cloudflare Web Analytics (Free unlimited pageviews & referrers):**
+   - Create a site in Cloudflare Dashboard → Analytics & Logs → Web Analytics.
+   - Put `"cloudflareToken": "<your-token>"` into `data/site-config.json`.
+3. **Built-in UTM tagging:**
+   - `gumroadUtm` automatically appends `utm_source=ai-radar-hub&utm_medium=leaderboard&utm_campaign=starter-pack` to the Gumroad CTA link so Gumroad's referrer dashboard attributes clicks even without external analytics.
