@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://tianguozhiwen.github.io/ai-radar-hub/sitemap.xml

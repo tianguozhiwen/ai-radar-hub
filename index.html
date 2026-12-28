@@ -6,7 +6,9 @@
   <meta name="color-scheme" content="light dark">
   <title>AI Radar Hub — Weekly Self-Hosted AI &amp; Automation Leaderboard</title>
   <meta name="description" content="Live GitHub-tracked directory and weekly growth leaderboard of 24+ self-hosted AI, local LLM, RAG, and workflow automation tools that replace expensive SaaS.">
+  <link rel="canonical" href="https://tianguozhiwen.github.io/ai-radar-hub/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tianguozhiwen.github.io/ai-radar-hub/">
   <meta property="og:title" content="AI Radar Hub — Self-Hosted AI &amp; Automation Leaderboard">
   <meta property="og:description" content="Track open-source AI &amp; automation tools with live GitHub stars, licenses, and exact SaaS subscriptions they replace.">
   <meta name="twitter:card" content="summary_large_image">
@@ -62,6 +64,27 @@
           <a class="button-primary" id="gumroad-hero-link" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=hero-cta&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer">Get $9 Starter Pack →</a>
           <a class="hero-cta-more" id="hero-details-link" href="#starter-pack">What's inside</a>
         </footer>
+        <details class="preview-details">
+          <summary>Preview inside (zero fluff, real files included)</summary>
+          <div class="preview-grid">
+            <div class="preview-col">
+              <strong>3 Docker Compose Stacks</strong>
+              <ul>
+                <li><code>stack-1-local-ai-chat</code> (Ollama + Open WebUI)</li>
+                <li><code>stack-2-n8n-ai-automation</code> (n8n + Caddy HTTPS)</li>
+                <li><code>stack-3-local-rag-workspace</code> (Local RAG stack)</li>
+              </ul>
+              <strong>Plus:</strong> 3 importable n8n workflow JSONs, 24-tool CSV comparison matrix &amp; printable PDF guide.
+            </div>
+            <div class="preview-col">
+              <strong>Sample Checklist Item (#7 of 25)</strong>
+              <blockquote class="preview-sample">
+                <strong>Watch out for <code>/v1</code> suffix mismatches &amp; context-length limits.</strong>
+                Native Ollama endpoints use <code>http://ollama:11434</code>, while OpenAI-compatible SDKs require <code>http://ollama:11434/v1</code> + dummy key. Since <code>/v1</code> clients cannot override <code>num_ctx</code> per request, set <code>OLLAMA_CONTEXT_LENGTH</code> on the server or pin <code>PARAMETER num_ctx</code> in a Modelfile.
+              </blockquote>
+            </div>
+          </div>
+        </details>
       </article>
     </section>
 
