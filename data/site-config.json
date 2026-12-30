@@ -30,7 +30,7 @@
   "hosting": {
     "title": "Recommended Hosting for Self-Hosted AI",
     "subtitle": "Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.",
-    "disclosure": "Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you. Replace URLs in data/site-config.json once your referral codes are active.",
+    "disclosure": "Disclosure: Some hosting links above may include partner or affiliate links at no extra cost to you.",
     "providers": [
       {
         "slug": "hetzner-cloud",
