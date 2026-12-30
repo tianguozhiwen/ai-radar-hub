@@ -25,6 +25,7 @@
         </div>
       </div>
       <div class="header-meta">
+        <a class="nav-link" href="compare/" data-track-event="click-nav-comparisons" data-track-title="Header Comparisons Link">Comparisons</a>
         <span class="badge" id="updated-badge">Updated: —</span>
         <a class="cta-link" href="#starter-pack">Starter Pack</a>
       </div>
@@ -135,6 +136,97 @@
       <p class="empty-state" id="empty-state" hidden>No matching tools found. Try clearing your search or switching category.</p>
     </section>
 
+    <section class="content-section" id="comparisons" aria-labelledby="comparisons-heading">
+      <div class="section-head">
+        <h2 id="comparisons-heading">Popular Self-Hosted Comparisons</h2>
+        <p class="section-lead">Head-to-head decision guides backed by weekly GitHub metrics, license checks, and real Docker trade-offs. <a href="compare/">View all guides →</a></p>
+      </div>
+      <div class="compare-grid">
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Workflow Automation</span>
+          <h3><a class="card-link" href="compare/n8n-vs-activepieces-vs-windmill.html" data-track-event="click-compare-n8n-activepieces-windmill" data-track-title="Compare: n8n vs Activepieces vs Windmill">n8n vs Activepieces vs Windmill</a></h3>
+          <p>Fair-code vs MIT vs AGPL-3.0 Zapier replacements compared by ecosystem, scripts, and VPS sizing.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Local LLM</span>
+          <h3><a class="card-link" href="compare/ollama-vs-llamacpp-vs-vllm.html" data-track-event="click-compare-ollama-llamacpp-vllm" data-track-title="Compare: Ollama vs llama.cpp vs vLLM">Ollama vs llama.cpp vs vLLM</a></h3>
+          <p>Pick the right local inference engine for Apple Silicon, CPU boxes, or high-concurrency NVIDIA GPUs.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">RAG &amp; AI Apps</span>
+          <h3><a class="card-link" href="compare/dify-vs-ragflow-vs-anythingllm.html" data-track-event="click-compare-dify-ragflow-anythingllm" data-track-title="Compare: Dify vs RAGFlow vs AnythingLLM">Dify vs RAGFlow vs AnythingLLM</a></h3>
+          <p>Compare private PDF Q&amp;A workspaces, deep table parsing, agent APIs, and Docker RAM requirements.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Data &amp; Scraping</span>
+          <h3><a class="card-link" href="compare/firecrawl-vs-crawl4ai-vs-playwright.html" data-track-event="click-compare-firecrawl-crawl4ai-playwright" data-track-title="Compare: Firecrawl vs Crawl4AI vs Playwright">Firecrawl vs Crawl4AI vs Playwright</a></h3>
+          <p>Turn websites into clean RAG Markdown or automate full browser flows without paid scraping markups.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Self-Host Backend</span>
+          <h3><a class="card-link" href="compare/supabase-vs-pocketbase-vs-nocodb.html" data-track-event="click-compare-supabase-pocketbase-nocodb" data-track-title="Compare: Supabase vs PocketBase vs NocoDB">Supabase vs PocketBase vs NocoDB</a></h3>
+          <p>Choose between full Postgres + pgvector, a single-binary Go backend, or an Airtable-style UI.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">AI Coding</span>
+          <h3><a class="card-link" href="compare/cline-vs-roo-code.html" data-track-event="click-compare-cline-roo-code" data-track-title="Compare: Cline vs Roo Code">Cline vs Roo Code</a></h3>
+          <p>Two Apache-2.0 VS Code coding agents compared on custom modes, MCP servers, and local Ollama use.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="hosting" aria-labelledby="hosting-heading">
+      <div class="section-head">
+        <h2 id="hosting-heading">Recommended Hosting for Self-Hosted AI</h2>
+        <p class="section-lead" id="hosting-subtitle">Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.</p>
+      </div>
+      <div class="host-grid" id="hosting-grid">
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Best Value CPU VPS</span>
+            <h3>Hetzner Cloud</h3>
+            <span class="host-price">From ~€4/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> n8n, Coolify, PocketBase, NocoDB, and lightweight Docker stacks.</p>
+            <p class="muted-small">Generous NVMe + bandwidth for the price; strong EU/US regions for always-on webhooks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.hetzner.com/cloud" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-hetzner-cloud-home" data-track-title="Hosting: Hetzner Cloud (home)">Explore Hetzner Cloud ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Fastest Docker Setup</span>
+            <h3>DigitalOcean</h3>
+            <span class="host-price">From $6/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> Quick 1-click Docker droplets, Dify prototypes, and managed Postgres.</p>
+            <p class="muted-small">Clean UI, predictable billing, and straightforward snapshots when testing new Compose stacks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.digitalocean.com/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-digitalocean-home" data-track-title="Hosting: DigitalOcean (home)">Explore DigitalOcean ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">On-Demand GPU</span>
+            <h3>RunPod</h3>
+            <span class="host-price">Pay-per-second GPU</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> vLLM, larger Ollama 32B/70B models, and heavy PDF RAG ingestion bursts.</p>
+            <p class="muted-small">Spin up RTX 4090 / A100 / L40S containers only when needed instead of paying 24/7 GPU rent.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.runpod.io/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-runpod-home" data-track-title="Hosting: RunPod (home)">Explore RunPod GPUs ↗</a>
+          </footer>
+        </article>
+      </div>
+      <p class="disclosure-note" id="hosting-disclosure">Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you.</p>
+    </section>
+
     <section class="cta-grid" id="starter-pack" aria-label="Resources and sponsorship">
       <article class="panel panel-featured">
         <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
@@ -143,11 +235,18 @@
         <a class="button-primary" id="gumroad-link" href="https://gumroad.com/" target="_blank" rel="noopener noreferrer">Get the $9 Starter Pack →</a>
       </article>
 
-      <article class="panel">
-        <span class="panel-eyebrow">Open Directory · Weekly Refresh</span>
-        <h2>Submit a Tool or Sponsor Top Row</h2>
-        <p>Missing a fast-growing self-hosted AI repo, or want your dev tool pinned in next week's leaderboard snapshot? Open a quick submission or reach out directly.</p>
-        <a class="button-secondary" id="submit-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Submit a Tool / Sponsor →</a>
+      <article class="panel" id="sponsor-panel">
+        <span class="panel-eyebrow" id="sponsor-eyebrow">Transparent Sponsorship · Self-Hosted Builders</span>
+        <h2 id="sponsor-title">Sponsor Top Row or Comparison Guides</h2>
+        <p id="sponsor-desc">Reach developers actively comparing self-hosted AI, local LLM, RAG, and workflow automation stacks. Flat monthly pricing, clear Sponsored label, zero tracking scripts.</p>
+        <ul class="sponsor-tiers" id="sponsor-tiers">
+          <li><strong>Leaderboard Top Row</strong> — <span class="tier-price">$49 / mo</span><span class="tier-detail">Pinned at row #1 of the live leaderboard with your tool description &amp; direct link.</span></li>
+          <li><strong>Comparison Guides Slot</strong> — <span class="tier-price">$79 / mo</span><span class="tier-detail">Featured partner callout across all 6 comparison guides + homepage.</span></li>
+        </ul>
+        <div class="panel-actions">
+          <a class="button-primary" id="sponsor-book-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Book a Sponsor Slot →</a>
+          <a class="button-secondary" id="submit-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Submit a Free Tool</a>
+        </div>
       </article>
     </section>
   </main>

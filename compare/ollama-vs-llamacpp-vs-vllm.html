@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ollama vs llama.cpp vs vLLM (2026): Which Local LLM Runner Should You Self-Host? — AI Radar Hub</title>
+  <meta name="description" content="Compare Ollama, llama.cpp, and vLLM on GitHub momentum, license, Apple Silicon vs NVIDIA GPU performance, context length traps, and concurrent serving.">
+  <link rel="canonical" href="https://tianguozhiwen.github.io/ai-radar-hub/compare/ollama-vs-llamacpp-vs-vllm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianguozhiwen.github.io/ai-radar-hub/compare/ollama-vs-llamacpp-vs-vllm.html">
+  <meta property="og:title" content="Ollama vs llama.cpp vs vLLM (2026): Which Local LLM Runner Should You Self-Host?">
+  <meta property="og:description" content="Compare Ollama, llama.cpp, and vLLM on GitHub momentum, license, Apple Silicon vs NVIDIA GPU performance, context length traps, and concurrent serving.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": "https://tianguozhiwen.github.io/ai-radar-hub/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/"}, {"@type": "ListItem", "position": 3, "name": "Ollama vs llama.cpp vs vLLM", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/ollama-vs-llamacpp-vs-vllm.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Ollama use llama.cpp under the hood?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Ollama wraps llama.cpp (and additional engine backends) with a friendly CLI, model registry, automatic memory management, and REST API."}}, {"@type": "Question", "name": "Can I run vLLM on an Apple Silicon Mac?", "acceptedAnswer": {"@type": "Answer", "text": "vLLM is primarily engineered for Linux NVIDIA/AMD datacenter GPUs. On Apple Silicon Macs, Ollama or llama.cpp (with Metal acceleration) is significantly faster and easier to run."}}, {"@type": "Question", "name": "Why do local RAG prompts get cut off in Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "Ollama defaults to a modest context window unless configured. Check active VRAM and context with `ollama ps` and increase OLLAMA_CONTEXT_LENGTH (and KV cache quantization if VRAM is tight)."}}]}]}</script>
+  <script data-goatcounter="https://airadarhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Self-hosted AI, local LLM &amp; automation comparisons — live GitHub stats.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="./">All Comparisons</a>
+        <span class="badge">Snapshot: 2026-12-28</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./">Comparisons</a></li>
+        <li><a href="ollama-vs-llamacpp-vs-vllm.html" aria-current="page">Ollama vs llama.cpp vs vLLM</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">Local LLM · Replaces Cloud Inference APIs</span>
+      <h1 class="page-h1">Ollama vs llama.cpp vs vLLM (2026): Which Local LLM Runner Should You Self-Host?</h1>
+      <p class="intro-note">Choose the right local inference engine for laptops, homelabs, or production GPU servers without hitting silent 4k context truncation or CUDA OOM crashes.</p>
+      <p class="meta-line">Metrics refreshed weekly from the GitHub API · Snapshot dated <strong>2026-12-28</strong>.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="verdict-heading">
+      <h2 id="verdict-heading">Quick Verdict: Which One Fits Your Stack?</h2>
+      <div class="verdict-grid">
+        <article class="panel">
+          <h3>Pick Ollama if...</h3>
+          <p>You want one-command model pulls, easy Docker Compose integration with Open WebUI / AnythingLLM, and single-user or small-team local serving on macOS or Linux.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick llama.cpp if...</h3>
+          <p>You want maximum low-level control over GGUF quantization, partial CPU+GPU layer offloading, edge/CPU-only boxes, or embedding inference inside a C/C++ app.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick vLLM if...</h3>
+          <p>You run dedicated Linux NVIDIA GPUs and need high-throughput concurrent serving with PagedAttention, continuous batching, and OpenAI-compatible production APIs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="table-section compare-table-section" aria-labelledby="matrix-caption">
+      <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+        <table class="compare-table">
+          <caption id="matrix-caption">Ollama vs llama.cpp vs vLLM — Live Metrics &amp; License Snapshot (2026-12-28)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">GitHub Stars</th>
+              <th scope="col">Momentum</th>
+              <th scope="col">License</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">Best Strength</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ollama</th>
+              <td class="stars">★ 192k</td>
+              <td><span class="score">98</span> <span class="trend">+241★/wk</span></td>
+              <td><span class="pill pill-good">MIT</span></td>
+              <td class="replaces">Cloud LLM API ($20+/mo)</td>
+              <td class="note-cell">One-command local model runner with OpenAI-compatible REST API for macOS, Linux, and Docker GPU setups.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://ollama.com" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-ollama-site" data-track-title="Compare Tool Site: Ollama">Site ↗</a>
+                  <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-ollama-github" data-track-title="Compare Tool GitHub: Ollama">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">llama.cpp</th>
+              <td class="stars">★ 141k</td>
+              <td><span class="score">98</span> <span class="trend">+280★/wk</span></td>
+              <td><span class="pill pill-good">MIT</span></td>
+              <td class="replaces">Cloud inference APIs</td>
+              <td class="note-cell">Ultra-fast C/C++ GGUF inference engine powering Apple Silicon, CPU-only boxes, and edge AI setups.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-llama.cpp-site" data-track-title="Compare Tool Site: llama.cpp">Site ↗</a>
+                  <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-llama.cpp-github" data-track-title="Compare Tool GitHub: llama.cpp">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">vLLM</th>
+              <td class="stars">★ 99.7k</td>
+              <td><span class="score">91</span> <span class="trend">+132★/wk</span></td>
+              <td><span class="pill pill-good">Apache-2.0</span></td>
+              <td class="replaces">Dedicated GPU inference SaaS ($200+/mo)</td>
+              <td class="note-cell">High-throughput production LLM serving engine with PagedAttention and OpenAI-compatible endpoints.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://docs.vllm.ai" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-vllm-site" data-track-title="Compare Tool Site: vLLM">Site ↗</a>
+                  <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-vllm-github" data-track-title="Compare Tool GitHub: vLLM">GitHub</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="gotchas-heading">
+      <div class="panel">
+        <h2 id="gotchas-heading">Production Gotchas &amp; License Trade-Offs</h2>
+        <ul class="gotcha-list">
+        <li>Silent 4k context truncation in Ollama: OpenAI-compatible /v1 clients cannot override num_ctx per request—set OLLAMA_CONTEXT_LENGTH on the server or pin PARAMETER num_ctx in a Modelfile.</li>
+        <li>Docker GPU passthrough: Ollama and vLLM containers require the NVIDIA Container Toolkit plus deploy.resources.reservations.devices in Compose, otherwise they fall back to slow CPU execution.</li>
+        <li>Concurrency ceiling: Ollama is great for 1–3 concurrent streams, but once multiple agents or users hit your GPU simultaneously, vLLM&#x27;s PagedAttention delivers dramatically higher throughput.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does Ollama use llama.cpp under the hood?</summary>
+          <p>Yes, Ollama wraps llama.cpp (and additional engine backends) with a friendly CLI, model registry, automatic memory management, and REST API.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I run vLLM on an Apple Silicon Mac?</summary>
+          <p>vLLM is primarily engineered for Linux NVIDIA/AMD datacenter GPUs. On Apple Silicon Macs, Ollama or llama.cpp (with Metal acceleration) is significantly faster and easier to run.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do local RAG prompts get cut off in Ollama?</summary>
+          <p>Ollama defaults to a modest context window unless configured. Check active VRAM and context with `ollama ps` and increase OLLAMA_CONTEXT_LENGTH (and KV cache quantization if VRAM is tight).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="hosting-heading">
+      <div class="section-head">
+        <h2 id="hosting-heading">Recommended Hosting for Self-Hosted AI</h2>
+        <p class="section-lead">Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.</p>
+      </div>
+      <div class="host-grid">
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Best Value CPU VPS</span>
+            <h3>Hetzner Cloud</h3>
+            <span class="host-price">From ~€4/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> n8n, Coolify, PocketBase, NocoDB, and lightweight Docker stacks.</p>
+            <p class="muted-small">Generous NVMe + bandwidth for the price; strong EU/US regions for always-on webhooks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.hetzner.com/cloud" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-hetzner-cloud-ollama-vs-llamacpp-vs-vllm" data-track-title="Hosting: Hetzner Cloud (ollama-vs-llamacpp-vs-vllm)">Explore Hetzner Cloud ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Fastest Docker Setup</span>
+            <h3>DigitalOcean</h3>
+            <span class="host-price">From $6/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> Quick 1-click Docker droplets, Dify prototypes, and managed Postgres.</p>
+            <p class="muted-small">Clean UI, predictable billing, and straightforward snapshots when testing new Compose stacks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.digitalocean.com/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-digitalocean-ollama-vs-llamacpp-vs-vllm" data-track-title="Hosting: DigitalOcean (ollama-vs-llamacpp-vs-vllm)">Explore DigitalOcean ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">On-Demand GPU</span>
+            <h3>RunPod</h3>
+            <span class="host-price">Pay-per-second GPU</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> vLLM, larger Ollama 32B/70B models, and heavy PDF RAG ingestion bursts.</p>
+            <p class="muted-small">Spin up RTX 4090 / A100 / L40S containers only when needed instead of paying 24/7 GPU rent.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.runpod.io/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-runpod-ollama-vs-llamacpp-vs-vllm" data-track-title="Hosting: RunPod (ollama-vs-llamacpp-vs-vllm)">Explore RunPod GPUs ↗</a>
+          </footer>
+        </article>
+      </div>
+      <p class="disclosure-note">Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you. Replace URLs in data/site-config.json once your referral codes are active.</p>
+    </section>
+
+    <section class="cta-grid" aria-label="Starter pack and sponsorship">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <h2>Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
+        <p>Skip the Docker &amp; webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.</p>
+        <a class="button-primary" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=compare-ollama-vs-llamacpp-vs-vllm&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer" data-track-event="click-gumroad-compare-ollama-vs-llamacpp-vs-vllm" data-track-title="Gumroad CTA from Ollama vs llama.cpp vs vLLM">Get the $9 Starter Pack →</a>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">Transparent Sponsorship · Self-Hosted Builders</span>
+        <h2>Want your self-hosted tool featured here?</h2>
+        <p>Sponsor this comparison guide series starting at <strong>$79 / mo</strong>, or book the homepage leaderboard top row at <strong>$49 / mo</strong>. Clear Sponsored badge, zero tracking scripts.</p>
+        <a class="button-secondary" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BSponsor+Inquiry%5D+AI+Radar+Hub&amp;body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0ATier+(Leaderboard+Top+Row+%2449%2Fmo+or+Comparison+Guides+%2479%2Fmo)%3A+%0ATarget+Start+Month%3A+" target="_blank" rel="noopener noreferrer" data-track-event="click-sponsor-compare-ollama-vs-llamacpp-vs-vllm" data-track-title="Sponsor CTA from Ollama vs llama.cpp vs vLLM">Book a Sponsor Slot →</a>
+      </article>
+    </section>
+
+    <section class="content-section" aria-labelledby="related-heading">
+      <h2 id="related-heading">More Self-Hosted AI Comparisons</h2>
+      <div class="compare-grid">
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Workflow Automation · Replaces Zapier &amp; Make</span>
+          <h3><a class="card-link" href="n8n-vs-activepieces-vs-windmill.html">n8n vs Activepieces vs Windmill</a></h3>
+          <p>Side-by-side comparison of the three leading self-hosted workflow engines so you can cut $29–$100/mo Zapier or Make bills without picking the wrong license.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">RAG &amp; AI App Builders · Replaces Private ChatGPT &amp; Doc-QA SaaS</span>
+          <h3><a class="card-link" href="dify-vs-ragflow-vs-anythingllm.html">Dify vs RAGFlow vs AnythingLLM</a></h3>
+          <p>Evaluate the top three self-hosted RAG workspaces—from zero-friction desktop/Docker chat to deep PDF table parsing and visual agent API publishing.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Data &amp; Scraping · Replaces Apify &amp; Managed Crawl APIs</span>
+          <h3><a class="card-link" href="firecrawl-vs-crawl4ai-vs-playwright.html">Firecrawl vs Crawl4AI vs Playwright</a></h3>
+          <p>Break down the trade-offs between turnkey Markdown crawl APIs, Python-native async LLM crawlers, and full programmatic browser control.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Weekly GitHub-tracked open-source AI directory.</p>
+      <p><a href="../">← Back to Full 24-Tool Leaderboard</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("a[data-track-event]");
+      if (!target) return;
+      const path = target.dataset.trackEvent;
+      const title = target.dataset.trackTitle || path;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    });
+  </script>
+</body>
+</html>

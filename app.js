@@ -24,6 +24,15 @@ const els = {
   headerCtaLink: document.querySelector(".header-meta .cta-link"),
   heroDetailsLink: document.getElementById("hero-details-link"),
   submitLink: document.getElementById("submit-link"),
+  hostingHeading: document.getElementById("hosting-heading"),
+  hostingSubtitle: document.getElementById("hosting-subtitle"),
+  hostingGrid: document.getElementById("hosting-grid"),
+  hostingDisclosure: document.getElementById("hosting-disclosure"),
+  sponsorEyebrow: document.getElementById("sponsor-eyebrow"),
+  sponsorTitle: document.getElementById("sponsor-title"),
+  sponsorDesc: document.getElementById("sponsor-desc"),
+  sponsorTiers: document.getElementById("sponsor-tiers"),
+  sponsorBookLink: document.getElementById("sponsor-book-link"),
 };
 
 function escapeHtml(value) {
@@ -241,6 +250,58 @@ function render() {
     .join("");
 }
 
+function renderHosting(hosting) {
+  if (!hosting || !els.hostingGrid || !Array.isArray(hosting.providers) || hosting.providers.length === 0) {
+    return;
+  }
+  if (hosting.title && els.hostingHeading) els.hostingHeading.textContent = hosting.title;
+  if (hosting.subtitle && els.hostingSubtitle) els.hostingSubtitle.textContent = hosting.subtitle;
+  if (hosting.disclosure && els.hostingDisclosure) els.hostingDisclosure.textContent = hosting.disclosure;
+
+  els.hostingGrid.innerHTML = hosting.providers
+    .map((p) => {
+      const slug = slugify(p.slug || p.name);
+      return `
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">${escapeHtml(p.badge || "Recommended")}</span>
+            <h3>${escapeHtml(p.name)}</h3>
+            <span class="host-price">${escapeHtml(p.priceHint || "")}</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> ${escapeHtml(p.bestFor || "")}</p>
+            <p class="muted-small">${escapeHtml(p.highlights || "")}</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="${escapeHtml(p.url || "#")}" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-${escapeHtml(slug)}-home" data-track-title="Hosting: ${escapeHtml(p.name)} (home)">${escapeHtml(p.cta || "Learn more")} ↗</a>
+          </footer>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderSponsorship(sponsorship) {
+  if (!sponsorship || typeof sponsorship !== "object") return;
+  if (sponsorship.eyebrow && els.sponsorEyebrow) els.sponsorEyebrow.textContent = sponsorship.eyebrow;
+  if (sponsorship.title && els.sponsorTitle) els.sponsorTitle.textContent = sponsorship.title;
+  if (sponsorship.description && els.sponsorDesc) els.sponsorDesc.textContent = sponsorship.description;
+  if (sponsorship.bookUrl && els.sponsorBookLink) els.sponsorBookLink.href = sponsorship.bookUrl;
+  if (sponsorship.bookCta && els.sponsorBookLink) els.sponsorBookLink.textContent = sponsorship.bookCta;
+  if (Array.isArray(sponsorship.tiers) && sponsorship.tiers.length > 0 && els.sponsorTiers) {
+    els.sponsorTiers.innerHTML = sponsorship.tiers
+      .map(
+        (tier) => `
+          <li>
+            <strong>${escapeHtml(tier.name)}</strong> — <span class="tier-price">${escapeHtml(tier.price)}</span>
+            <span class="tier-detail">${escapeHtml(tier.detail)}</span>
+          </li>
+        `
+      )
+      .join("");
+  }
+}
+
 async function loadConfig() {
   try {
     const res = await fetch("data/site-config.json", { cache: "no-store" });
@@ -260,6 +321,8 @@ async function loadConfig() {
     if (cfg.gumroadCta) els.gumroadLink.textContent = cfg.gumroadCta;
     if (cfg.submitUrl) els.submitLink.href = cfg.submitUrl;
     if (cfg.submitCta) els.submitLink.textContent = cfg.submitCta;
+    renderHosting(cfg.hosting);
+    renderSponsorship(cfg.sponsorship);
     initAnalytics(cfg.analytics);
   } catch {
     // Keep default HTML fallback copy
@@ -324,7 +387,19 @@ if (els.heroDetailsLink) {
 }
 
 els.submitLink.addEventListener("click", () => {
-  trackEvent("click-submit-sponsor", "Submit a Tool / Sponsor CTA");
+  trackEvent("click-submit-tool", "Submit a Free Tool CTA");
+});
+
+if (els.sponsorBookLink) {
+  els.sponsorBookLink.addEventListener("click", () => {
+    trackEvent("click-sponsor-book", "Book a Sponsor Slot CTA");
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-track-event]");
+  if (!link) return;
+  trackEvent(link.dataset.trackEvent, link.dataset.trackTitle || link.dataset.trackEvent);
 });
 
 els.tbody.addEventListener("click", (e) => {

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Supabase vs PocketBase vs NocoDB (2026): Self-Hosted Firebase &amp; Airtable Alternatives — AI Radar Hub</title>
+  <meta name="description" content="Compare Supabase, PocketBase, and NocoDB for self-hosted Postgres + pgvector, single-binary SQLite backends, spreadsheet UIs, and Docker operational overhead.">
+  <link rel="canonical" href="https://tianguozhiwen.github.io/ai-radar-hub/compare/supabase-vs-pocketbase-vs-nocodb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianguozhiwen.github.io/ai-radar-hub/compare/supabase-vs-pocketbase-vs-nocodb.html">
+  <meta property="og:title" content="Supabase vs PocketBase vs NocoDB (2026): Self-Hosted Firebase &amp; Airtable Alternatives">
+  <meta property="og:description" content="Compare Supabase, PocketBase, and NocoDB for self-hosted Postgres + pgvector, single-binary SQLite backends, spreadsheet UIs, and Docker operational overhead.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": "https://tianguozhiwen.github.io/ai-radar-hub/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/"}, {"@type": "ListItem", "position": 3, "name": "Supabase vs PocketBase vs NocoDB", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/supabase-vs-pocketbase-vs-nocodb.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can PocketBase handle production AI side projects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—thousands of indie apps run PocketBase on a single $5 VPS for auth, user records, and lightweight APIs, scaling comfortably to tens of thousands of requests per day."}}, {"@type": "Question", "name": "Is self-hosted Supabase identical to Supabase Cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Core Postgres, pgvector, Auth, Storage, Realtime, and Studio are included via Docker Compose, though you manage upgrades, backups, and SMTP yourself."}}, {"@type": "Question", "name": "Can I put NocoDB in front of an existing Supabase Postgres database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NocoDB connects directly to external PostgreSQL databases, giving your team an Airtable UI on top of your existing schema."}}]}]}</script>
+  <script data-goatcounter="https://airadarhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Self-hosted AI, local LLM &amp; automation comparisons — live GitHub stats.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="./">All Comparisons</a>
+        <span class="badge">Snapshot: 2026-12-28</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./">Comparisons</a></li>
+        <li><a href="supabase-vs-pocketbase-vs-nocodb.html" aria-current="page">Supabase vs PocketBase vs NocoDB</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">Self-Host Backend &amp; Ops · Replaces Firebase &amp; Airtable</span>
+      <h1 class="page-h1">Supabase vs PocketBase vs NocoDB (2026): Self-Hosted Firebase &amp; Airtable Alternatives</h1>
+      <p class="intro-note">Decide whether your self-hosted AI app needs a full Postgres + pgvector platform, a single-binary Go backend, or an Airtable-style spreadsheet over your database.</p>
+      <p class="meta-line">Metrics refreshed weekly from the GitHub API · Snapshot dated <strong>2026-12-28</strong>.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="verdict-heading">
+      <h2 id="verdict-heading">Quick Verdict: Which One Fits Your Stack?</h2>
+      <div class="verdict-grid">
+        <article class="panel">
+          <h3>Pick Supabase if...</h3>
+          <p>You need production PostgreSQL, pgvector embeddings, row-level security, Auth, Storage, and Edge Functions—and have a 4–8 GB RAM VPS for its multi-container stack.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick PocketBase if...</h3>
+          <p>You want a tiny single-binary Go + embedded SQLite backend with Auth, realtime subscriptions, and an admin UI that runs effortlessly on a $4 VPS.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick NocoDB if...</h3>
+          <p>You want non-technical collaborators or automation workflows (like n8n) to edit Postgres/SQLite tables through a familiar Airtable-style spreadsheet + REST API.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="table-section compare-table-section" aria-labelledby="matrix-caption">
+      <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+        <table class="compare-table">
+          <caption id="matrix-caption">Supabase vs PocketBase vs NocoDB — Live Metrics &amp; License Snapshot (2026-12-28)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">GitHub Stars</th>
+              <th scope="col">Momentum</th>
+              <th scope="col">License</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">Best Strength</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Supabase</th>
+              <td class="stars">★ 117k</td>
+              <td><span class="score">97</span> <span class="trend">+142★/wk</span></td>
+              <td><span class="pill pill-good">Apache-2.0</span></td>
+              <td class="replaces">Firebase + Vector DB ($50+/mo)</td>
+              <td class="note-cell">Postgres + pgvector + Auth + Storage stack you can self-host via Docker for production AI side projects.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-supabase-site" data-track-title="Compare Tool Site: Supabase">Site ↗</a>
+                  <a href="https://github.com/supabase/supabase" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-supabase-github" data-track-title="Compare Tool GitHub: Supabase">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">PocketBase</th>
+              <td class="stars">★ 61.6k</td>
+              <td><span class="score">77</span> <span class="trend">+27★/wk</span></td>
+              <td><span class="pill pill-good">MIT</span></td>
+              <td class="replaces">Firebase / Auth+DB SaaS ($25+/mo)</td>
+              <td class="note-cell">Single-binary Go backend with embedded SQLite, realtime subscriptions, auth, and admin dashboard.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://pocketbase.io" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-pocketbase-site" data-track-title="Compare Tool Site: PocketBase">Site ↗</a>
+                  <a href="https://github.com/pocketbase/pocketbase" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-pocketbase-github" data-track-title="Compare Tool GitHub: PocketBase">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">NocoDB</th>
+              <td class="stars">★ 65.9k</td>
+              <td><span class="score">91</span> <span class="trend">+26★/wk</span></td>
+              <td><span class="pill">AGPL-3.0</span></td>
+              <td class="replaces">Airtable ($20/seat/mo)</td>
+              <td class="note-cell">Turns Postgres or SQLite into a smart spreadsheet + REST API backend for automation pipelines.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://nocodb.com" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-nocodb-site" data-track-title="Compare Tool Site: NocoDB">Site ↗</a>
+                  <a href="https://github.com/nocodb/nocodb" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-nocodb-github" data-track-title="Compare Tool GitHub: NocoDB">GitHub</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="gotchas-heading">
+      <div class="panel">
+        <h2 id="gotchas-heading">Production Gotchas &amp; License Trade-Offs</h2>
+        <ul class="gotcha-list">
+        <li>Operational footprint: PocketBase is 1 binary (&lt;50 MB RAM idle), NocoDB is 1–2 containers, while self-hosted Supabase runs ~10+ Docker services (Kong, GoTrue, PostgREST, Studio, Postgres).</li>
+        <li>Vector search support: Supabase ships with Postgres + pgvector out of the box; PocketBase uses SQLite (great for structured app state, pair with Qdrant if you need high-scale vector search).</li>
+        <li>Backup discipline: for PocketBase SQLite in production, enable WAL mode and scheduled Litestream or snapshot backups to S3/R2 so a disk issue never wipes user data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can PocketBase handle production AI side projects?</summary>
+          <p>Yes—thousands of indie apps run PocketBase on a single $5 VPS for auth, user records, and lightweight APIs, scaling comfortably to tens of thousands of requests per day.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is self-hosted Supabase identical to Supabase Cloud?</summary>
+          <p>Core Postgres, pgvector, Auth, Storage, Realtime, and Studio are included via Docker Compose, though you manage upgrades, backups, and SMTP yourself.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I put NocoDB in front of an existing Supabase Postgres database?</summary>
+          <p>Yes. NocoDB connects directly to external PostgreSQL databases, giving your team an Airtable UI on top of your existing schema.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="hosting-heading">
+      <div class="section-head">
+        <h2 id="hosting-heading">Recommended Hosting for Self-Hosted AI</h2>
+        <p class="section-lead">Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.</p>
+      </div>
+      <div class="host-grid">
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Best Value CPU VPS</span>
+            <h3>Hetzner Cloud</h3>
+            <span class="host-price">From ~€4/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> n8n, Coolify, PocketBase, NocoDB, and lightweight Docker stacks.</p>
+            <p class="muted-small">Generous NVMe + bandwidth for the price; strong EU/US regions for always-on webhooks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.hetzner.com/cloud" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-hetzner-cloud-supabase-vs-pocketbase-vs-nocodb" data-track-title="Hosting: Hetzner Cloud (supabase-vs-pocketbase-vs-nocodb)">Explore Hetzner Cloud ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Fastest Docker Setup</span>
+            <h3>DigitalOcean</h3>
+            <span class="host-price">From $6/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> Quick 1-click Docker droplets, Dify prototypes, and managed Postgres.</p>
+            <p class="muted-small">Clean UI, predictable billing, and straightforward snapshots when testing new Compose stacks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.digitalocean.com/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-digitalocean-supabase-vs-pocketbase-vs-nocodb" data-track-title="Hosting: DigitalOcean (supabase-vs-pocketbase-vs-nocodb)">Explore DigitalOcean ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">On-Demand GPU</span>
+            <h3>RunPod</h3>
+            <span class="host-price">Pay-per-second GPU</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> vLLM, larger Ollama 32B/70B models, and heavy PDF RAG ingestion bursts.</p>
+            <p class="muted-small">Spin up RTX 4090 / A100 / L40S containers only when needed instead of paying 24/7 GPU rent.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.runpod.io/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-runpod-supabase-vs-pocketbase-vs-nocodb" data-track-title="Hosting: RunPod (supabase-vs-pocketbase-vs-nocodb)">Explore RunPod GPUs ↗</a>
+          </footer>
+        </article>
+      </div>
+      <p class="disclosure-note">Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you. Replace URLs in data/site-config.json once your referral codes are active.</p>
+    </section>
+
+    <section class="cta-grid" aria-label="Starter pack and sponsorship">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <h2>Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
+        <p>Skip the Docker &amp; webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.</p>
+        <a class="button-primary" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=compare-supabase-vs-pocketbase-vs-nocodb&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer" data-track-event="click-gumroad-compare-supabase-vs-pocketbase-vs-nocodb" data-track-title="Gumroad CTA from Supabase vs PocketBase vs NocoDB">Get the $9 Starter Pack →</a>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">Transparent Sponsorship · Self-Hosted Builders</span>
+        <h2>Want your self-hosted tool featured here?</h2>
+        <p>Sponsor this comparison guide series starting at <strong>$79 / mo</strong>, or book the homepage leaderboard top row at <strong>$49 / mo</strong>. Clear Sponsored badge, zero tracking scripts.</p>
+        <a class="button-secondary" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BSponsor+Inquiry%5D+AI+Radar+Hub&amp;body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0ATier+(Leaderboard+Top+Row+%2449%2Fmo+or+Comparison+Guides+%2479%2Fmo)%3A+%0ATarget+Start+Month%3A+" target="_blank" rel="noopener noreferrer" data-track-event="click-sponsor-compare-supabase-vs-pocketbase-vs-nocodb" data-track-title="Sponsor CTA from Supabase vs PocketBase vs NocoDB">Book a Sponsor Slot →</a>
+      </article>
+    </section>
+
+    <section class="content-section" aria-labelledby="related-heading">
+      <h2 id="related-heading">More Self-Hosted AI Comparisons</h2>
+      <div class="compare-grid">
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Workflow Automation · Replaces Zapier &amp; Make</span>
+          <h3><a class="card-link" href="n8n-vs-activepieces-vs-windmill.html">n8n vs Activepieces vs Windmill</a></h3>
+          <p>Side-by-side comparison of the three leading self-hosted workflow engines so you can cut $29–$100/mo Zapier or Make bills without picking the wrong license.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Local LLM · Replaces Cloud Inference APIs</span>
+          <h3><a class="card-link" href="ollama-vs-llamacpp-vs-vllm.html">Ollama vs llama.cpp vs vLLM</a></h3>
+          <p>Choose the right local inference engine for laptops, homelabs, or production GPU servers without hitting silent 4k context truncation or CUDA OOM crashes.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">RAG &amp; AI App Builders · Replaces Private ChatGPT &amp; Doc-QA SaaS</span>
+          <h3><a class="card-link" href="dify-vs-ragflow-vs-anythingllm.html">Dify vs RAGFlow vs AnythingLLM</a></h3>
+          <p>Evaluate the top three self-hosted RAG workspaces—from zero-friction desktop/Docker chat to deep PDF table parsing and visual agent API publishing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Weekly GitHub-tracked open-source AI directory.</p>
+      <p><a href="../">← Back to Full 24-Tool Leaderboard</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("a[data-track-event]");
+      if (!target) return;
+      const path = target.dataset.trackEvent;
+      const title = target.dataset.trackTitle || path;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    });
+  </script>
+</body>
+</html>

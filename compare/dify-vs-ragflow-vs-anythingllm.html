@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dify vs RAGFlow vs AnythingLLM (2026): Best Self-Hosted RAG &amp; AI App Stack? — AI Radar Hub</title>
+  <meta name="description" content="Compare Dify, RAGFlow, and AnythingLLM for private PDF Q&amp;A, table extraction, prompt workflows, Docker memory footprint, and open-source licenses.">
+  <link rel="canonical" href="https://tianguozhiwen.github.io/ai-radar-hub/compare/dify-vs-ragflow-vs-anythingllm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianguozhiwen.github.io/ai-radar-hub/compare/dify-vs-ragflow-vs-anythingllm.html">
+  <meta property="og:title" content="Dify vs RAGFlow vs AnythingLLM (2026): Best Self-Hosted RAG &amp; AI App Stack?">
+  <meta property="og:description" content="Compare Dify, RAGFlow, and AnythingLLM for private PDF Q&amp;A, table extraction, prompt workflows, Docker memory footprint, and open-source licenses.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": "https://tianguozhiwen.github.io/ai-radar-hub/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/"}, {"@type": "ListItem", "position": 3, "name": "Dify vs RAGFlow vs AnythingLLM", "item": "https://tianguozhiwen.github.io/ai-radar-hub/compare/dify-vs-ragflow-vs-anythingllm.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which self-hosted RAG tool handles messy PDF tables best?", "acceptedAnswer": {"@type": "Answer", "text": "RAGFlow specializes in deep document layout recognition (tables, multi-column PDFs, scanned pages) with visual chunk inspection and clickable citations."}}, {"@type": "Question", "name": "Which one is lightest to self-host on a small VPS?", "acceptedAnswer": {"@type": "Answer", "text": "AnythingLLM has the smallest operational footprint and can run as a single Docker container paired with Ollama or an external LLM API."}}, {"@type": "Question", "name": "Can Dify and AnythingLLM connect to a local Ollama instance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Docker, connect them via a shared Compose network (`http://ollama:11434`) or `http://host.docker.internal:11434` rather than `localhost`, which points inside the app container."}}]}]}</script>
+  <script data-goatcounter="https://airadarhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Self-hosted AI, local LLM &amp; automation comparisons — live GitHub stats.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="./">All Comparisons</a>
+        <span class="badge">Snapshot: 2026-12-28</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./">Comparisons</a></li>
+        <li><a href="dify-vs-ragflow-vs-anythingllm.html" aria-current="page">Dify vs RAGFlow vs AnythingLLM</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">RAG &amp; AI App Builders · Replaces Private ChatGPT &amp; Doc-QA SaaS</span>
+      <h1 class="page-h1">Dify vs RAGFlow vs AnythingLLM (2026): Best Self-Hosted RAG &amp; AI App Stack?</h1>
+      <p class="intro-note">Evaluate the top three self-hosted RAG workspaces—from zero-friction desktop/Docker chat to deep PDF table parsing and visual agent API publishing.</p>
+      <p class="meta-line">Metrics refreshed weekly from the GitHub API · Snapshot dated <strong>2026-12-28</strong>.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="verdict-heading">
+      <h2 id="verdict-heading">Quick Verdict: Which One Fits Your Stack?</h2>
+      <div class="verdict-grid">
+        <article class="panel">
+          <h3>Pick AnythingLLM if...</h3>
+          <p>You want the fastest zero-friction private workspace (desktop app or single Docker container) to chat with local PDFs, Ollama models, Qdrant, and MCP tools under an MIT license.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick RAGFlow if...</h3>
+          <p>Your documents are complex enterprise PDFs with multi-column layouts, dense tables, or scans where visual layout parsing and grounded chunk citations matter most.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick Dify if...</h3>
+          <p>You are building multi-step LLM apps, visual prompt/agent workflows, and OpenAI-compatible APIs for external products or internal portals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="table-section compare-table-section" aria-labelledby="matrix-caption">
+      <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+        <table class="compare-table">
+          <caption id="matrix-caption">Dify vs RAGFlow vs AnythingLLM — Live Metrics &amp; License Snapshot (2026-12-28)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">GitHub Stars</th>
+              <th scope="col">Momentum</th>
+              <th scope="col">License</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">Best Strength</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Dify</th>
+              <td class="stars">★ 164k</td>
+              <td><span class="score">97</span> <span class="trend">+131★/wk</span></td>
+              <td><span class="pill">Dify Open Source</span></td>
+              <td class="replaces">Custom RAG + Prompt SaaS ($49+/mo)</td>
+              <td class="note-cell">Visual LLM workflow &amp; RAG builder with prompt versioning, knowledge bases, and OpenAI-compatible API publishing.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://dify.ai" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-dify-site" data-track-title="Compare Tool Site: Dify">Site ↗</a>
+                  <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-dify-github" data-track-title="Compare Tool GitHub: Dify">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">RAGFlow</th>
+              <td class="stars">★ 96.1k</td>
+              <td><span class="score">91</span> <span class="trend">+171★/wk</span></td>
+              <td><span class="pill pill-good">Apache-2.0</span></td>
+              <td class="replaces">Enterprise doc-QA SaaS ($99+/mo)</td>
+              <td class="note-cell">Deep document layout parsing (PDF tables, scans, multi-column docs) with grounded citations for serious RAG.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://ragflow.io" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-ragflow-site" data-track-title="Compare Tool Site: RAGFlow">Site ↗</a>
+                  <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-ragflow-github" data-track-title="Compare Tool GitHub: RAGFlow">GitHub</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">AnythingLLM</th>
+              <td class="stars">★ 69.7k</td>
+              <td><span class="score">85</span> <span class="trend">+100★/wk</span></td>
+              <td><span class="pill pill-good">MIT</span></td>
+              <td class="replaces">Private team ChatGPT ($25/seat/mo)</td>
+              <td class="note-cell">All-in-one desktop or Docker workspace to chat with private PDFs, folders, and MCP tools with zero setup friction.</td>
+              <td>
+                <div class="links-cell">
+                  <a href="https://anythingllm.com" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-anythingllm-site" data-track-title="Compare Tool Site: AnythingLLM">Site ↗</a>
+                  <a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener noreferrer" data-track-event="click-compare-tool-anythingllm-github" data-track-title="Compare Tool GitHub: AnythingLLM">GitHub</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="gotchas-heading">
+      <div class="panel">
+        <h2 id="gotchas-heading">Production Gotchas &amp; License Trade-Offs</h2>
+        <ul class="gotcha-list">
+        <li>RAM requirements differ sharply: AnythingLLM runs comfortably on 2–4 GB RAM, while full Dify or RAGFlow multi-container stacks (Postgres/Redis/Elasticsearch or Infinity) generally need 8–16 GB RAM.</li>
+        <li>Dify Docker 502 Bad Gateway traps: verify plugin_daemon:5002 and sandbox:8194 are healthy on the same Docker network, and add internal service names to NO_PROXY if your host uses an outbound HTTP proxy.</li>
+        <li>License differences: AnythingLLM is MIT, RAGFlow is Apache-2.0, and Dify uses the Dify Open Source License (Apache-2.0 with extra commercial multi-tenant/branding conditions).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Which self-hosted RAG tool handles messy PDF tables best?</summary>
+          <p>RAGFlow specializes in deep document layout recognition (tables, multi-column PDFs, scanned pages) with visual chunk inspection and clickable citations.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which one is lightest to self-host on a small VPS?</summary>
+          <p>AnythingLLM has the smallest operational footprint and can run as a single Docker container paired with Ollama or an external LLM API.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can Dify and AnythingLLM connect to a local Ollama instance?</summary>
+          <p>Yes. In Docker, connect them via a shared Compose network (`http://ollama:11434`) or `http://host.docker.internal:11434` rather than `localhost`, which points inside the app container.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="hosting-heading">
+      <div class="section-head">
+        <h2 id="hosting-heading">Recommended Hosting for Self-Hosted AI</h2>
+        <p class="section-lead">Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.</p>
+      </div>
+      <div class="host-grid">
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Best Value CPU VPS</span>
+            <h3>Hetzner Cloud</h3>
+            <span class="host-price">From ~€4/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> n8n, Coolify, PocketBase, NocoDB, and lightweight Docker stacks.</p>
+            <p class="muted-small">Generous NVMe + bandwidth for the price; strong EU/US regions for always-on webhooks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.hetzner.com/cloud" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-hetzner-cloud-dify-vs-ragflow-vs-anythingllm" data-track-title="Hosting: Hetzner Cloud (dify-vs-ragflow-vs-anythingllm)">Explore Hetzner Cloud ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">Fastest Docker Setup</span>
+            <h3>DigitalOcean</h3>
+            <span class="host-price">From $6/mo</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> Quick 1-click Docker droplets, Dify prototypes, and managed Postgres.</p>
+            <p class="muted-small">Clean UI, predictable billing, and straightforward snapshots when testing new Compose stacks.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.digitalocean.com/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-digitalocean-dify-vs-ragflow-vs-anythingllm" data-track-title="Hosting: DigitalOcean (dify-vs-ragflow-vs-anythingllm)">Explore DigitalOcean ↗</a>
+          </footer>
+        </article>
+        <article class="host-card">
+          <header class="host-card-head">
+            <span class="pill pill-good">On-Demand GPU</span>
+            <h3>RunPod</h3>
+            <span class="host-price">Pay-per-second GPU</span>
+          </header>
+          <div class="host-card-body">
+            <p><strong>Best for:</strong> vLLM, larger Ollama 32B/70B models, and heavy PDF RAG ingestion bursts.</p>
+            <p class="muted-small">Spin up RTX 4090 / A100 / L40S containers only when needed instead of paying 24/7 GPU rent.</p>
+          </div>
+          <footer>
+            <a class="button-secondary" href="https://www.runpod.io/" target="_blank" rel="sponsored noopener noreferrer" data-track-event="click-hosting-runpod-dify-vs-ragflow-vs-anythingllm" data-track-title="Hosting: RunPod (dify-vs-ragflow-vs-anythingllm)">Explore RunPod GPUs ↗</a>
+          </footer>
+        </article>
+      </div>
+      <p class="disclosure-note">Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you. Replace URLs in data/site-config.json once your referral codes are active.</p>
+    </section>
+
+    <section class="cta-grid" aria-label="Starter pack and sponsorship">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <h2>Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
+        <p>Skip the Docker &amp; webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.</p>
+        <a class="button-primary" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=compare-dify-vs-ragflow-vs-anythingllm&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer" data-track-event="click-gumroad-compare-dify-vs-ragflow-vs-anythingllm" data-track-title="Gumroad CTA from Dify vs RAGFlow vs AnythingLLM">Get the $9 Starter Pack →</a>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">Transparent Sponsorship · Self-Hosted Builders</span>
+        <h2>Want your self-hosted tool featured here?</h2>
+        <p>Sponsor this comparison guide series starting at <strong>$79 / mo</strong>, or book the homepage leaderboard top row at <strong>$49 / mo</strong>. Clear Sponsored badge, zero tracking scripts.</p>
+        <a class="button-secondary" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BSponsor+Inquiry%5D+AI+Radar+Hub&amp;body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0ATier+(Leaderboard+Top+Row+%2449%2Fmo+or+Comparison+Guides+%2479%2Fmo)%3A+%0ATarget+Start+Month%3A+" target="_blank" rel="noopener noreferrer" data-track-event="click-sponsor-compare-dify-vs-ragflow-vs-anythingllm" data-track-title="Sponsor CTA from Dify vs RAGFlow vs AnythingLLM">Book a Sponsor Slot →</a>
+      </article>
+    </section>
+
+    <section class="content-section" aria-labelledby="related-heading">
+      <h2 id="related-heading">More Self-Hosted AI Comparisons</h2>
+      <div class="compare-grid">
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Workflow Automation · Replaces Zapier &amp; Make</span>
+          <h3><a class="card-link" href="n8n-vs-activepieces-vs-windmill.html">n8n vs Activepieces vs Windmill</a></h3>
+          <p>Side-by-side comparison of the three leading self-hosted workflow engines so you can cut $29–$100/mo Zapier or Make bills without picking the wrong license.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Local LLM · Replaces Cloud Inference APIs</span>
+          <h3><a class="card-link" href="ollama-vs-llamacpp-vs-vllm.html">Ollama vs llama.cpp vs vLLM</a></h3>
+          <p>Choose the right local inference engine for laptops, homelabs, or production GPU servers without hitting silent 4k context truncation or CUDA OOM crashes.</p>
+        </article>
+        <article class="card compare-card">
+          <span class="panel-eyebrow">Data &amp; Scraping · Replaces Apify &amp; Managed Crawl APIs</span>
+          <h3><a class="card-link" href="firecrawl-vs-crawl4ai-vs-playwright.html">Firecrawl vs Crawl4AI vs Playwright</a></h3>
+          <p>Break down the trade-offs between turnkey Markdown crawl APIs, Python-native async LLM crawlers, and full programmatic browser control.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Weekly GitHub-tracked open-source AI directory.</p>
+      <p><a href="../">← Back to Full 24-Tool Leaderboard</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("a[data-track-event]");
+      if (!target) return;
+      const path = target.dataset.trackEvent;
+      const title = target.dataset.trackTitle || path;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    });
+  </script>
+</body>
+</html>

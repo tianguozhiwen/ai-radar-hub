@@ -6,8 +6,64 @@
   "gumroadTitle": "Self-Hosted AI & Automation Starter Pack ($9)",
   "gumroadDescription": "Skip the Docker & webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.",
   "gumroadCta": "Get the $9 Starter Pack →",
-  "submitUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new",
-  "submitCta": "Submit a Tool / Sponsor →",
+  "submitUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BTool+Submission%5D+&body=Repo+URL%3A+%0ACategory%3A+%0ASaaS+replaced%3A+%0AWhy+it+belongs+on+AI+Radar+Hub%3A+",
+  "submitCta": "Submit a Free Tool",
+  "sponsorship": {
+    "eyebrow": "Transparent Sponsorship · Self-Hosted Builders",
+    "title": "Sponsor Top Row or Comparison Guides",
+    "description": "Reach developers actively comparing self-hosted AI, local LLM, RAG, and workflow automation stacks. Flat monthly pricing, clear Sponsored label, zero tracking scripts.",
+    "tiers": [
+      {
+        "name": "Leaderboard Top Row",
+        "price": "$49 / mo",
+        "detail": "Pinned at row #1 of the live leaderboard with your tool description & direct link."
+      },
+      {
+        "name": "Comparison Guides Slot",
+        "price": "$79 / mo",
+        "detail": "Featured partner callout across all 6 comparison guides + homepage."
+      }
+    ],
+    "bookUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BSponsor+Inquiry%5D+AI+Radar+Hub&body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0ATier+(Leaderboard+Top+Row+%2449%2Fmo+or+Comparison+Guides+%2479%2Fmo)%3A+%0ATarget+Start+Month%3A+",
+    "bookCta": "Book a Sponsor Slot →"
+  },
+  "hosting": {
+    "title": "Recommended Hosting for Self-Hosted AI",
+    "subtitle": "Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.",
+    "disclosure": "Disclosure: Some hosting links below may become partner/affiliate links at no extra cost to you. Replace URLs in data/site-config.json once your referral codes are active.",
+    "providers": [
+      {
+        "slug": "hetzner-cloud",
+        "name": "Hetzner Cloud",
+        "badge": "Best Value CPU VPS",
+        "priceHint": "From ~€4/mo",
+        "bestFor": "n8n, Coolify, PocketBase, NocoDB, and lightweight Docker stacks.",
+        "highlights": "Generous NVMe + bandwidth for the price; strong EU/US regions for always-on webhooks.",
+        "url": "https://www.hetzner.com/cloud",
+        "cta": "Explore Hetzner Cloud"
+      },
+      {
+        "slug": "digitalocean",
+        "name": "DigitalOcean",
+        "badge": "Fastest Docker Setup",
+        "priceHint": "From $6/mo",
+        "bestFor": "Quick 1-click Docker droplets, Dify prototypes, and managed Postgres.",
+        "highlights": "Clean UI, predictable billing, and straightforward snapshots when testing new Compose stacks.",
+        "url": "https://www.digitalocean.com/",
+        "cta": "Explore DigitalOcean"
+      },
+      {
+        "slug": "runpod",
+        "name": "RunPod",
+        "badge": "On-Demand GPU",
+        "priceHint": "Pay-per-second GPU",
+        "bestFor": "vLLM, larger Ollama 32B/70B models, and heavy PDF RAG ingestion bursts.",
+        "highlights": "Spin up RTX 4090 / A100 / L40S containers only when needed instead of paying 24/7 GPU rent.",
+        "url": "https://www.runpod.io/",
+        "cta": "Explore RunPod GPUs"
+      }
+    ]
+  },
   "analytics": {
     "goatcounterCode": "airadarhub",
     "cloudflareToken": ""
