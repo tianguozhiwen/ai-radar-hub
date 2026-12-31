@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate static long-tail SEO comparison pages and update sitemap.xml.
+"""Generate static long-tail SEO comparison & alternatives pages and update sitemap.xml.
 
 Reads:
   - data/tools.json
@@ -8,6 +8,8 @@ Reads:
 Writes:
   - compare/index.html
   - compare/<slug>.html (6 curated comparison pages)
+  - alternatives/index.html
+  - alternatives/<slug>.html (8 high-intent SaaS alternative pages)
   - sitemap.xml
 
 Usage:
@@ -26,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS_PATH = ROOT / "data" / "tools.json"
 CONFIG_PATH = ROOT / "data" / "site-config.json"
 COMPARE_DIR = ROOT / "compare"
+ALT_DIR = ROOT / "alternatives"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 
 
@@ -281,6 +284,226 @@ COMPARISONS = [
 ]
 
 
+ALTERNATIVES = [
+    {
+        "slug": "zapier-alternatives",
+        "short_title": "Zapier & Make Alternatives",
+        "saas_name": "Zapier & Make",
+        "savings": "$29–$99/mo",
+        "title": "Best Open-Source Zapier & Make Alternatives (2026) — Self-Hosted",
+        "meta_description": "Replace per-task Zapier and Make bills with self-hosted open-source workflow automation: compare n8n, Activepieces, and Windmill by GitHub stars and license.",
+        "eyebrow": "Workflow Automation · Replaces Zapier & Make ($29–$99/mo)",
+        "summary": "Stop paying per task execution. These three self-hosted workflow engines let you run unlimited webhooks, AI Agent chains, and cron jobs on a $5 VPS.",
+        "repos": ["n8n-io/n8n", "activepieces/activepieces", "windmill-labs/windmill"],
+        "related_compare": "n8n-vs-activepieces-vs-windmill",
+        "pick_tips": [
+            ("Best overall replacement", "n8n has 400+ built-in connectors, visual AI Agent nodes, and huge community template libraries."),
+            ("Most permissive license", "Activepieces core is MIT-licensed and TypeScript-first if you need zero fair-code restrictions."),
+            ("Best for engineering teams", "Windmill turns real Python, TypeScript, Go, or Bash scripts into scheduled workflows and internal UIs."),
+        ],
+        "faqs": [
+            (
+                "How much can you save by switching from Zapier to self-hosted n8n?",
+                "Teams running 10k–50k tasks/month routinely drop $50–$200/mo Zapier plans down to a single €4–€8/mo Hetzner or DigitalOcean VPS with unlimited executions.",
+            ),
+            (
+                "Are webhooks reliable on a self-hosted VPS?",
+                "Yes, as long as you run behind Caddy or Nginx with HTTPS, configure WEBHOOK_URL and N8N_PROXY_HOPS=1, and skip Cloudflare Bot Fight Mode on /webhook/ paths.",
+            ),
+        ],
+    },
+    {
+        "slug": "chatgpt-alternatives",
+        "short_title": "ChatGPT Plus & Team Alternatives",
+        "saas_name": "ChatGPT Plus / Team",
+        "savings": "$20–$30/seat/mo",
+        "title": "Best Self-Hosted ChatGPT Alternatives (2026) — Private & Open Source",
+        "meta_description": "Replace $20–$30/seat ChatGPT subscriptions with private self-hosted AI interfaces: Open WebUI, AnythingLLM, Ollama, and Dify compared live.",
+        "eyebrow": "Private AI Workspace · Replaces ChatGPT Plus & Team ($20–$30/seat/mo)",
+        "summary": "Keep internal PDFs, prompts, and client conversations off third-party SaaS clouds using self-hosted chat UIs connected to local Ollama models or BYOK APIs.",
+        "repos": ["open-webui/open-webui", "Mintplex-Labs/anything-llm", "ollama/ollama", "langgenius/dify"],
+        "related_compare": "dify-vs-ragflow-vs-anythingllm",
+        "pick_tips": [
+            ("Closest to ChatGPT UI", "Open WebUI gives teams multi-user auth, web search, voice, and built-in document RAG out of the box."),
+            ("Fastest local PDF chat", "AnythingLLM runs as a desktop app or single Docker container with MIT licensing and minimal RAM."),
+            ("Best for building internal apps", "Dify turns private prompts and knowledge bases into shareable web apps and OpenAI-compatible APIs."),
+        ],
+        "faqs": [
+            (
+                "Can I connect Open WebUI or AnythingLLM to both local and cloud models?",
+                "Yes. You can run private models locally via Ollama and simultaneously add OpenRouter, Anthropic, or Gemini API keys for heavier reasoning tasks.",
+            ),
+            (
+                "Why do my Open WebUI logins expire after restarting Docker?",
+                "Set a persistent WEBUI_SECRET_KEY in your Docker Compose environment so container updates do not regenerate the signing secret and invalidate sessions.",
+            ),
+        ],
+    },
+    {
+        "slug": "pinecone-alternatives",
+        "short_title": "Pinecone & Vector DB Alternatives",
+        "saas_name": "Pinecone",
+        "savings": "$70+/mo",
+        "title": "Best Open-Source Pinecone Alternatives for Self-Hosted RAG (2026)",
+        "meta_description": "Compare self-hosted vector search and RAG backends that replace Pinecone: Qdrant, Supabase (pgvector), and RAGFlow with live GitHub metrics.",
+        "eyebrow": "Vector Search & RAG · Replaces Pinecone ($70+/mo)",
+        "summary": "Store embeddings locally with full payload filtering, predictable disk usage, and zero managed vector-database markup.",
+        "repos": ["qdrant/qdrant", "supabase/supabase", "infiniflow/ragflow"],
+        "related_compare": "dify-vs-ragflow-vs-anythingllm",
+        "pick_tips": [
+            ("Dedicated vector engine", "Qdrant is written in Rust with fast filtering, quantization, and straightforward single-container Docker hosting."),
+            ("Already using Postgres", "Supabase ships Postgres + pgvector together with Auth and Storage so you avoid managing a second database."),
+            ("End-to-end document parsing", "RAGFlow bundles visual PDF layout parsing, table extraction, chunk inspection, and grounded citations."),
+        ],
+        "faqs": [
+            (
+                "Should I bind Qdrant port 6333 to 0.0.0.0 on a VPS?",
+                "No. Docker port bindings bypass common UFW rules. Always bind to 127.0.0.1:6333:6333 (or keep it on an internal Compose network only) and enable QDRANT__SERVICE__API_KEY.",
+            ),
+            (
+                "What happens if I switch embedding models later?",
+                "Different models output different vector dimensions (e.g. 768 vs 1536). Always recreate your collection and re-embed documents when changing embedding models.",
+            ),
+        ],
+    },
+    {
+        "slug": "airtable-alternatives",
+        "short_title": "Airtable & Firebase Alternatives",
+        "saas_name": "Airtable & Firebase",
+        "savings": "$20–$50/mo",
+        "title": "Best Self-Hosted Airtable & Firebase Alternatives (2026)",
+        "meta_description": "Replace per-seat Airtable and Firebase lock-in with self-hosted NocoDB, Supabase, and PocketBase. Compare licenses, RAM footprint, and GitHub stars.",
+        "eyebrow": "Backend & Database UI · Replaces Airtable & Firebase ($20–$50/mo)",
+        "summary": "Own your application data and spreadsheet automation backends with open-source Postgres and SQLite platforms you can deploy anywhere.",
+        "repos": ["nocodb/nocodb", "supabase/supabase", "pocketbase/pocketbase"],
+        "related_compare": "supabase-vs-pocketbase-vs-nocodb",
+        "pick_tips": [
+            ("Airtable-style spreadsheet UI", "NocoDB puts a fast spreadsheet, views, and REST API directly on top of Postgres or SQLite."),
+            ("Full Postgres platform", "Supabase replaces Firebase with Postgres, pgvector, Auth, Storage, and Realtime in one self-hosted stack."),
+            ("Ultra-lightweight backend", "PocketBase packs SQLite, Auth, realtime, and an admin UI into one Go binary running on a $4 VPS."),
+        ],
+        "faqs": [
+            (
+                "Can NocoDB sit on top of an existing Supabase database?",
+                "Yes. Connect NocoDB to your Supabase Postgres connection string so non-technical teammates can edit tables visually while apps use SQL/APIs.",
+            ),
+            (
+                "How do I safely back up PocketBase SQLite in production?",
+                "Enable SQLite WAL mode and schedule automated snapshot backups (or Litestream continuous replication) to S3/Cloudflare R2.",
+            ),
+        ],
+    },
+    {
+        "slug": "cursor-alternatives",
+        "short_title": "Cursor & Paid IDE Agent Alternatives",
+        "saas_name": "Cursor / Paid IDE Agents",
+        "savings": "$20+/mo",
+        "title": "Best Open-Source Cursor Alternatives for VS Code (2026)",
+        "meta_description": "Compare Apache-2.0 open-source AI coding agents that replace Cursor subscriptions: Cline and Roo Code paired with BYOK APIs or local Ollama.",
+        "eyebrow": "AI Coding · Replaces Paid IDE Subscriptions ($20+/mo)",
+        "summary": "Keep your existing VS Code setup, bring your own API keys (or local Ollama models), and stay under clean Apache-2.0 licensing with full MCP tool support.",
+        "repos": ["cline/cline", "RooCodeInc/Roo-Code", "ollama/ollama"],
+        "related_compare": "cline-vs-roo-code",
+        "pick_tips": [
+            ("Streamlined upstream agent", "Cline delivers Plan/Act workflows, terminal + browser verification, and rock-solid MCP integration."),
+            ("Power-user custom modes", "Roo Code adds customizable per-task modes (Architect, Code, Debug) with different model assignments per mode."),
+            ("Zero API bill option", "Pair either extension with Ollama (and at least 32k context) or LiteLLM for strict budget caps."),
+        ],
+        "faqs": [
+            (
+                "Do Cline and Roo Code really have zero subscription fee?",
+                "Yes, both extensions are Apache-2.0 open source. You only pay the exact token cost of your chosen API provider (or $0 running local models).",
+            ),
+            (
+                "What context window do coding agents need on local Ollama?",
+                "Coding agents send large diffs and tool schemas, so set OLLAMA_CONTEXT_LENGTH=32768 (with Flash Attention + q8_0 KV cache if VRAM is tight).",
+            ),
+        ],
+    },
+    {
+        "slug": "apify-alternatives",
+        "short_title": "Apify & Scraping SaaS Alternatives",
+        "saas_name": "Apify & Diffbot",
+        "savings": "$39–$49+/mo",
+        "title": "Best Open-Source Apify & Web Scraping Alternatives for AI (2026)",
+        "meta_description": "Turn websites into clean LLM Markdown and automate browser workflows without paying Apify or Diffbot markups: Firecrawl, Crawl4AI, Playwright, and Browser Use.",
+        "eyebrow": "Data & Scraping · Replaces Apify & Diffbot ($39–$49+/mo)",
+        "summary": "Feed clean Markdown into your RAG pipelines or run autonomous browser agents directly inside Docker without expensive per-page scraping credits.",
+        "repos": ["mendableai/firecrawl", "unclecode/crawl4ai", "microsoft/playwright", "browser-use/browser-use"],
+        "related_compare": "firecrawl-vs-crawl4ai-vs-playwright",
+        "pick_tips": [
+            ("Turnkey LLM Markdown API", "Firecrawl exposes a ready-made HTTP API that crawls sites into clean Markdown and structured JSON."),
+            ("Python-native & Apache-2.0", "Crawl4AI is fast, async, and ideal for custom RAG ingestion pipelines without AGPL obligations."),
+            ("Autonomous browser tasks", "Browser Use connects LLMs straight to Playwright so agents can click, fill forms, and extract live data."),
+        ],
+        "faqs": [
+            (
+                "Why does headless Chromium crash randomly inside Docker?",
+                "Default container /dev/shm is only 64 MB. Add `shm_size: 2gb` to your Compose service and cap concurrent browser contexts.",
+            ),
+            (
+                "Which open-source AI scraper has the most permissive license?",
+                "Crawl4AI and Playwright are both Apache-2.0, while Browser Use is MIT. Firecrawl is AGPL-3.0.",
+            ),
+        ],
+    },
+    {
+        "slug": "vercel-heroku-alternatives",
+        "short_title": "Heroku, Render & Vercel Alternatives",
+        "saas_name": "Heroku / Render / Vercel",
+        "savings": "$20–$80/mo",
+        "title": "Best Self-Hosted Heroku, Render & Vercel Alternatives (2026)",
+        "meta_description": "Deploy Docker Compose stacks, static sites, Postgres, and automatic HTTPS on any $5 VPS using Coolify, PocketBase, and Supabase.",
+        "eyebrow": "Self-Host PaaS · Replaces Heroku, Render & Vercel ($20–$80/mo)",
+        "summary": "Stop paying per-service PaaS markups as your side projects grow. One clean VPS can host dozens of containers, databases, and SSL certs for a flat monthly bill.",
+        "repos": ["coollabsio/coolify", "pocketbase/pocketbase", "supabase/supabase"],
+        "related_compare": "supabase-vs-pocketbase-vs-nocodb",
+        "pick_tips": [
+            ("Drop-in self-hosted PaaS", "Coolify gives you push-to-deploy Git builds, Docker Compose templates, and auto Let's Encrypt SSL on any VPS."),
+            ("Tiny all-in-one backend", "Deploy PocketBase inside Coolify when you want Auth + SQLite + Admin UI with under 50 MB RAM idle."),
+            ("Full production data stack", "Run self-hosted Supabase when you outgrow SQLite and need Postgres, pgvector, and row-level security."),
+        ],
+        "faqs": [
+            (
+                "How much RAM should my VPS have for Coolify + a few AI apps?",
+                "Start with 2 vCPU / 4 GB RAM for Coolify + lightweight services like n8n and PocketBase. Budget 8 GB+ RAM if you also deploy Dify, RAGFlow, or Supabase.",
+            ),
+            (
+                "Can Coolify manage static sites and webhooks alongside Docker Compose?",
+                "Yes—Coolify handles static builds, Node/Python apps, Docker Compose stacks, databases, and automated Traefik HTTPS routing from one UI.",
+            ),
+        ],
+    },
+    {
+        "slug": "openai-api-alternatives",
+        "short_title": "OpenAI API & AI Gateway Alternatives",
+        "saas_name": "OpenAI API & Paid Gateways",
+        "savings": "$20–$200+/mo",
+        "title": "Best Self-Hosted OpenAI API & LLM Gateway Alternatives (2026)",
+        "meta_description": "Cut inference bills with self-hosted OpenAI-compatible engines and gateways: Ollama, vLLM, llama.cpp, and LiteLLM compared with live GitHub stats.",
+        "eyebrow": "Local Inference & Routing · Replaces Cloud LLM APIs ($20–$200+/mo)",
+        "summary": "Run open-weights models locally behind OpenAI-compatible `/v1` endpoints—or unify 100+ providers behind LiteLLM with hard monthly budget caps.",
+        "repos": ["ollama/ollama", "vllm-project/vllm", "ggml-org/llama.cpp", "BerriAI/litellm"],
+        "related_compare": "ollama-vs-llamacpp-vs-vllm",
+        "pick_tips": [
+            ("Easiest local /v1 endpoint", "Ollama runs anywhere (Mac, Linux, Docker GPU) with one-command model pulls and instant REST APIs."),
+            ("High-concurrency GPU serving", "vLLM maximizes NVIDIA GPU throughput with PagedAttention and continuous batching for multi-user apps."),
+            ("Unified API gateway", "LiteLLM puts one OpenAI-compatible proxy in front of local + cloud models with fallbacks and spend tracking."),
+        ],
+        "faqs": [
+            (
+                "Why do clients fail when switching between Ollama native and /v1 endpoints?",
+                "Native Ollama apps expect `http://ollama:11434` while OpenAI SDKs require `http://ollama:11434/v1` plus a dummy API key. Remember `/v1` cannot override `num_ctx` per request—configure `OLLAMA_CONTEXT_LENGTH` on the server.",
+            ),
+            (
+                "When should I add LiteLLM in front of my AI stack?",
+                "Add LiteLLM once multiple tools (n8n, Dify, Cline) share API keys and you need automatic provider fallbacks, unified logging, or hard budget caps.",
+            ),
+        ],
+    },
+]
+
+
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
@@ -489,7 +712,8 @@ def render_comparison_page(comp: dict, tools_by_repo: dict[str, dict], updated: 
       </div>
       <div class="header-meta">
         <a class="nav-link" href="../">Leaderboard</a>
-        <a class="nav-link" href="./">All Comparisons</a>
+        <a class="nav-link" href="./">Comparisons</a>
+        <a class="nav-link" href="../alternatives/">Alternatives</a>
         <span class="badge">Snapshot: {esc(updated)}</span>
       </div>
     </div>
@@ -649,6 +873,7 @@ def render_compare_index(updated: str, config: dict) -> str:
       </div>
       <div class="header-meta">
         <a class="nav-link" href="../">← Full Leaderboard</a>
+        <a class="nav-link" href="../alternatives/">Alternatives</a>
         <span class="badge">Updated: {esc(updated)}</span>
       </div>
     </div>
@@ -690,14 +915,339 @@ def render_compare_index(updated: str, config: dict) -> str:
 """
 
 
+def render_alternative_page(alt: dict, tools_by_repo: dict[str, dict], updated: str, config: dict) -> str:
+    site_url = config.get("siteUrl", "https://tianguozhiwen.github.io/ai-radar-hub/").rstrip("/")
+    page_url = f"{site_url}/alternatives/{alt['slug']}.html"
+    gumroad_url = append_utm(
+        config.get("gumroadUrl", "https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack"),
+        f"utm_source=ai-radar-hub&utm_medium=alt-{alt['slug']}&utm_campaign=starter-pack",
+    )
+    sponsor = config.get("sponsorship") or {}
+
+    matched_tools = [tools_by_repo[r] for r in alt["repos"] if r in tools_by_repo]
+    rows_html = []
+    for t in matched_tools:
+        lic_class = "pill pill-good" if any(k in (t.get("license") or "") for k in ("MIT", "Apache")) else "pill"
+        rows_html.append(
+            f"""            <tr>
+              <th scope="row">{esc(t["name"])}</th>
+              <td class="stars">★ {esc(format_stars(int(t.get("stars", 0))))}</td>
+              <td><span class="score">{esc(t.get("score", "—"))}</span> <span class="trend">{esc(t.get("trend", ""))}</span></td>
+              <td><span class="{lic_class}">{esc(t.get("license", "Open Source"))}</span></td>
+              <td class="replaces">{esc(t.get("replaces", "—"))}</td>
+              <td class="note-cell">{esc(t.get("note", ""))}</td>
+              <td>
+                <div class="links-cell">
+                  <a href="{esc(t.get("url", "#"))}" target="_blank" rel="noopener noreferrer" data-track-event="click-alt-tool-{esc(t['name'].lower().replace(' ', '-'))}-site" data-track-title="Alt Tool Site: {esc(t['name'])}">Site ↗</a>
+                  <a href="{esc(t.get("github_url", "#"))}" target="_blank" rel="noopener noreferrer" data-track-event="click-alt-tool-{esc(t['name'].lower().replace(' ', '-'))}-github" data-track-title="Alt Tool GitHub: {esc(t['name'])}">GitHub</a>
+                </div>
+              </td>
+            </tr>"""
+        )
+
+    tips_html = "\n".join(
+        f"""        <article class="panel">
+          <h3>{esc(heading)}</h3>
+          <p>{esc(body)}</p>
+        </article>"""
+        for heading, body in alt["pick_tips"]
+    )
+
+    faqs_html = "\n".join(
+        f"""        <details class="faq-item">
+          <summary>{esc(q)}</summary>
+          <p>{esc(a)}</p>
+        </details>"""
+        for q, a in alt["faqs"]
+    )
+
+    rel_comp = next((c for c in COMPARISONS if c["slug"] == alt.get("related_compare")), None)
+    rel_comp_html = ""
+    if rel_comp:
+        rel_comp_html = f"""    <section class="content-section">
+      <div class="panel">
+        <span class="panel-eyebrow">Deep Dive Comparison</span>
+        <h2>Need a head-to-head breakdown?</h2>
+        <p>{esc(rel_comp["summary"])}</p>
+        <a class="button-secondary" href="../compare/{esc(rel_comp['slug'])}.html">Read {esc(rel_comp["short_title"])} →</a>
+      </div>
+    </section>"""
+
+    other_alts = [a for a in ALTERNATIVES if a["slug"] != alt["slug"]][:3]
+    other_cards = "\n".join(
+        f"""        <article class="card compare-card">
+          <span class="panel-eyebrow">Replaces {esc(o["saas_name"])}</span>
+          <h3><a class="card-link" href="{esc(o["slug"])}.html">{esc(o["short_title"])}</a></h3>
+          <p>{esc(o["summary"])}</p>
+        </article>"""
+        for o in other_alts
+    )
+
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": f"{site_url}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Alternatives", "item": f"{site_url}/alternatives/"},
+                        {"@type": "ListItem", "position": 3, "name": alt["short_title"], "item": page_url},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in alt["faqs"]
+                    ],
+                },
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{esc(alt["title"])} — AI Radar Hub</title>
+  <meta name="description" content="{esc(alt["meta_description"])}">
+  <link rel="canonical" href="{esc(page_url)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{esc(page_url)}">
+  <meta property="og:title" content="{esc(alt["title"])}">
+  <meta property="og:description" content="{esc(alt["meta_description"])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{json_ld}</script>
+{analytics_snippet(config)}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Open-source replacements for paid AI &amp; automation SaaS — live GitHub stats.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="../compare/">Comparisons</a>
+        <a class="nav-link" href="./">Alternatives</a>
+        <span class="badge">Snapshot: {esc(updated)}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./">Alternatives</a></li>
+        <li><a href="{esc(alt["slug"])}.html" aria-current="page">{esc(alt["short_title"])}</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">{esc(alt["eyebrow"])}</span>
+      <h1 class="page-h1">{esc(alt["title"])}</h1>
+      <p class="intro-note">{esc(alt["summary"])}</p>
+      <p class="meta-line">Typical SaaS cost replaced: <strong>{esc(alt["savings"])}</strong> · GitHub snapshot dated <strong>{esc(updated)}</strong>.</p>
+    </section>
+
+    <section class="table-section compare-table-section" aria-labelledby="alt-matrix-caption">
+      <div tabindex="0" role="region" aria-labelledby="alt-matrix-caption" class="table-wrapper">
+        <table class="compare-table">
+          <caption id="alt-matrix-caption">Top Open-Source {esc(alt["saas_name"])} Alternatives ({esc(updated)})</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">GitHub Stars</th>
+              <th scope="col">Momentum</th>
+              <th scope="col">License</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">Best Strength</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+{chr(10).join(rows_html)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="picks-heading">
+      <h2 id="picks-heading">How to Choose the Right {esc(alt["saas_name"])} Replacement</h2>
+      <div class="verdict-grid">
+{tips_html}
+      </div>
+    </section>
+
+{rel_comp_html}
+
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+{faqs_html}
+      </div>
+    </section>
+
+{hosting_section_html(config, f"alt-{alt['slug']}")}
+
+    <section class="cta-grid" aria-label="Starter pack and sponsorship">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <h2>{esc(config.get("gumroadTitle", "Self-Hosted AI & Automation Starter Pack ($9)"))}</h2>
+        <p>{esc(config.get("gumroadDescription", ""))}</p>
+        <a class="button-primary" href="{esc(gumroad_url)}" target="_blank" rel="noopener noreferrer" data-track-event="click-gumroad-alt-{esc(alt['slug'])}" data-track-title="Gumroad CTA from {esc(alt['short_title'])}">{esc(config.get("gumroadCta", "Get the $9 Starter Pack →"))}</a>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">{esc(sponsor.get("eyebrow", "Transparent Sponsorship"))}</span>
+        <h2>Building a better {esc(alt["saas_name"])} alternative?</h2>
+        <p>Sponsor the leaderboard top row at <strong>$49 / mo</strong> or feature your tool across all comparison &amp; alternative guides at <strong>$79 / mo</strong>.</p>
+        <a class="button-secondary" href="{esc(sponsor.get("bookUrl", config.get("submitUrl", "#")))}" target="_blank" rel="noopener noreferrer" data-track-event="click-sponsor-alt-{esc(alt['slug'])}" data-track-title="Sponsor CTA from {esc(alt['short_title'])}">{esc(sponsor.get("bookCta", "Book a Sponsor Slot →"))}</a>
+      </article>
+    </section>
+
+    <section class="content-section" aria-labelledby="more-alts-heading">
+      <h2 id="more-alts-heading">More Open-Source SaaS Alternatives</h2>
+      <div class="compare-grid">
+{other_cards}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Weekly GitHub-tracked open-source AI directory.</p>
+      <p><a href="../">← Back to Full 24-Tool Leaderboard</a></p>
+    </div>
+  </footer>
+
+{inline_tracker_script()}
+</body>
+</html>
+"""
+
+
+def render_alternatives_index(updated: str, config: dict) -> str:
+    site_url = config.get("siteUrl", "https://tianguozhiwen.github.io/ai-radar-hub/").rstrip("/")
+    page_url = f"{site_url}/alternatives/"
+
+    cards_html = "\n".join(
+        f"""        <article class="card compare-card">
+          <span class="panel-eyebrow">Replaces {esc(a["saas_name"])} ({esc(a["savings"])})</span>
+          <h2><a class="card-link" href="{esc(a["slug"])}.html">{esc(a["short_title"])}</a></h2>
+          <p>{esc(a["summary"])}</p>
+        </article>"""
+        for a in ALTERNATIVES
+    )
+
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": f"{site_url}/"},
+                {"@type": "ListItem", "position": 2, "name": "Alternatives", "item": page_url},
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Open-Source AI SaaS Alternatives (2026) — AI Radar Hub</title>
+  <meta name="description" content="Replace Zapier, ChatGPT Team, Pinecone, Airtable, Cursor, Apify, Heroku, and OpenAI API bills with self-hosted open-source tools tracked live on GitHub.">
+  <link rel="canonical" href="{esc(page_url)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{esc(page_url)}">
+  <meta property="og:title" content="Open-Source AI SaaS Alternatives — AI Radar Hub">
+  <meta property="og:description" content="Curated self-hosted alternatives to 8 high-cost AI and automation SaaS categories.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{json_ld}</script>
+{analytics_snippet(config)}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Replace recurring AI &amp; automation SaaS bills with self-hosted tools.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="../compare/">Comparisons</a>
+        <span class="badge">Updated: {esc(updated)}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./" aria-current="page">Alternatives</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">SaaS Replacement Directory · Weekly GitHub Metrics</span>
+      <h1 class="page-h1">Open-Source AI &amp; Automation SaaS Alternatives</h1>
+      <p class="intro-note">Browse 8 high-cost SaaS categories and pick the right MIT, Apache-2.0, or self-hostable replacement based on live GitHub stars, licenses, and real VPS overhead.</p>
+    </section>
+
+    <section class="content-section" aria-label="All SaaS alternative guides">
+      <div class="compare-grid">
+{cards_html}
+      </div>
+    </section>
+
+{hosting_section_html(config, "alternatives-index")}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Open static directory updated weekly from live GitHub metrics.</p>
+      <p><a href="../">Back to Leaderboard</a></p>
+    </div>
+  </footer>
+
+{inline_tracker_script()}
+</body>
+</html>
+"""
+
+
 def write_sitemap(site_url: str, updated: str) -> None:
     base = site_url.rstrip("/")
     urls = [
         (f"{base}/", "1.0"),
         (f"{base}/compare/", "0.9"),
+        (f"{base}/alternatives/", "0.9"),
     ]
     for c in COMPARISONS:
         urls.append((f"{base}/compare/{c['slug']}.html", "0.8"))
+    for a in ALTERNATIVES:
+        urls.append((f"{base}/alternatives/{a['slug']}.html", "0.8"))
 
     entries = "\n".join(
         f"""  <url>
@@ -730,8 +1280,18 @@ def main() -> int:
         out_path = COMPARE_DIR / f"{comp['slug']}.html"
         out_path.write_text(render_comparison_page(comp, tools_by_repo, updated, config), encoding="utf-8")
 
+    ALT_DIR.mkdir(parents=True, exist_ok=True)
+    (ALT_DIR / "index.html").write_text(render_alternatives_index(updated, config), encoding="utf-8")
+
+    for alt in ALTERNATIVES:
+        out_path = ALT_DIR / f"{alt['slug']}.html"
+        out_path.write_text(render_alternative_page(alt, tools_by_repo, updated, config), encoding="utf-8")
+
     write_sitemap(config.get("siteUrl", "https://tianguozhiwen.github.io/ai-radar-hub/"), updated)
-    print(f"Generated {len(COMPARISONS)} comparison pages + compare/index.html + sitemap.xml (snapshot {updated})")
+    print(
+        f"Generated {len(COMPARISONS)} comparison pages + {len(ALTERNATIVES)} alternative pages "
+        f"+ index pages + sitemap.xml (snapshot {updated})"
+    )
     return 0
 
 
