@@ -2,6 +2,32 @@
 
 Static, zero-backend **Self-Hosted AI & Automation Tools Leaderboard** that auto-updates weekly from live GitHub metrics via GitHub Actions and deploys for **$0/month** on GitHub Pages or Cloudflare Pages.
 
+**Live Site:** https://tianguozhiwen.github.io/ai-radar-hub/
+
+## Head-to-Head Comparisons (`/compare/`)
+
+- [n8n vs Activepieces vs Windmill](https://tianguozhiwen.github.io/ai-radar-hub/compare/n8n-vs-activepieces-vs-windmill.html)
+- [Ollama vs llama.cpp vs vLLM](https://tianguozhiwen.github.io/ai-radar-hub/compare/ollama-vs-llamacpp-vs-vllm.html)
+- [Dify vs RAGFlow vs AnythingLLM](https://tianguozhiwen.github.io/ai-radar-hub/compare/dify-vs-ragflow-vs-anythingllm.html)
+- [Firecrawl vs Crawl4AI vs Playwright](https://tianguozhiwen.github.io/ai-radar-hub/compare/firecrawl-vs-crawl4ai-vs-playwright.html)
+- [Supabase vs PocketBase vs NocoDB](https://tianguozhiwen.github.io/ai-radar-hub/compare/supabase-vs-pocketbase-vs-nocodb.html)
+- [Cline vs Roo Code](https://tianguozhiwen.github.io/ai-radar-hub/compare/cline-vs-roo-code.html)
+
+## Open-Source SaaS Alternatives (`/alternatives/`)
+
+- [Zapier & Make Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/zapier-alternatives.html)
+- [ChatGPT Plus & Team Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/chatgpt-alternatives.html)
+- [Pinecone & Vector DB Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/pinecone-alternatives.html)
+- [Airtable & Firebase Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/airtable-alternatives.html)
+- [Cursor & IDE Agent Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/cursor-alternatives.html)
+- [Apify & Scraping SaaS Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/apify-alternatives.html)
+- [Heroku, Render & Vercel Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/vercel-heroku-alternatives.html)
+- [OpenAI API & Gateway Alternatives](https://tianguozhiwen.github.io/ai-radar-hub/alternatives/openai-api-alternatives.html)
+
+## Weekly Growth Digest
+
+Run `python3 scripts/generate_weekly_digest.py` (or let `.github/workflows/weekly-update.yml` run every Monday) to refresh `data/weekly-digest.md` with the top 5 fastest-growing repos and ready-to-post X / Reddit drafts.
+
 ## Local Preview
 
 ```bash
