@@ -4,33 +4,34 @@
   "gumroadUrl": "https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack",
   "gumroadUtm": "utm_source=ai-radar-hub&utm_medium=leaderboard&utm_campaign=starter-pack",
   "gumroadTitle": "Self-Hosted AI & Automation Starter Pack ($9)",
-  "gumroadDescription": "Skip the Docker & webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.",
+  "gumroadDescription": "Save a weekend of Docker & webhook debugging: 3 copy-paste Docker Compose stacks (Ollama+Open WebUI, n8n+Postgres+Caddy, Qdrant+AnythingLLM), 3 importable n8n workflow JSONs, 24-tool SaaS CSV matrix, and the full 25-point troubleshooting guide. One-time $9 · instant ZIP + PDF · free v1.x updates.",
   "gumroadCta": "Get the $9 Starter Pack →",
+  "freeChecklistUrl": "checklist/",
   "submitUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BTool+Submission%5D+&body=Repo+URL%3A+%0ACategory%3A+%0ASaaS+replaced%3A+%0AWhy+it+belongs+on+AI+Radar+Hub%3A+",
   "submitCta": "Submit a Free Tool",
   "sponsorship": {
-    "eyebrow": "Transparent Sponsorship · Self-Hosted Builders",
-    "title": "Sponsor Top Row or Comparison Guides",
-    "description": "Reach developers actively comparing self-hosted AI, local LLM, RAG, and workflow automation stacks. Flat monthly pricing, clear Sponsored label, zero tracking scripts.",
+    "eyebrow": "Open Directory · Community Maintained",
+    "title": "Suggest a Tool or Sponsor Future Updates",
+    "description": "Know a self-hosted AI, RAG, or automation repo missing from the 24-tool leaderboard? Submit it for free—or reach out privately if you want to support upcoming comparisons and Docker stacks.",
     "tiers": [
       {
-        "name": "Leaderboard Top Row",
-        "price": "$49 / mo",
-        "detail": "Pinned at row #1 of the live leaderboard with your tool description & direct link."
+        "name": "Free Tool Submission",
+        "price": "$0",
+        "detail": "Open a quick GitHub issue with the repo URL, license, and SaaS it replaces."
       },
       {
-        "name": "Comparison Guides Slot",
-        "price": "$79 / mo",
-        "detail": "Featured partner callout across all 6 comparison guides + homepage."
+        "name": "Early Partner / Sponsor",
+        "price": "Open Slots",
+        "detail": "Featured label on the leaderboard or guides. Zero tracking scripts, cancel anytime."
       }
     ],
-    "bookUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BSponsor+Inquiry%5D+AI+Radar+Hub&body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0ATier+(Leaderboard+Top+Row+%2449%2Fmo+or+Comparison+Guides+%2479%2Fmo)%3A+%0ATarget+Start+Month%3A+",
-    "bookCta": "Book a Sponsor Slot →"
+    "bookUrl": "https://github.com/tianguozhiwen/ai-radar-hub/issues/new?title=%5BPartner+Inquiry%5D+AI+Radar+Hub&body=Company+%2F+Tool+Name%3A+%0AWebsite+URL%3A+%0AContact+Email+%28or+DM+handle%29%3A+",
+    "bookCta": "Inquire About Sponsoring"
   },
   "hosting": {
     "title": "Recommended Hosting for Self-Hosted AI",
-    "subtitle": "Tested infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.",
-    "disclosure": "Disclosure: Some hosting links above may include partner or affiliate links at no extra cost to you.",
+    "subtitle": "Practical infrastructure picks for running Docker Compose stacks, n8n, Coolify, and GPU inference without paying per-seat SaaS markups.",
+    "disclosure": "Independent picks based on self-hosting cost and Docker support. (No affiliate links active yet.)",
     "providers": [
       {
         "slug": "hetzner-cloud",

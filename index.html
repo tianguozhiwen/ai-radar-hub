@@ -27,6 +27,7 @@
       <div class="header-meta">
         <a class="nav-link" href="compare/" data-track-event="click-nav-comparisons" data-track-title="Header Comparisons Link">Comparisons</a>
         <a class="nav-link" href="alternatives/" data-track-event="click-nav-alternatives" data-track-title="Header Alternatives Link">Alternatives</a>
+        <a class="nav-link" href="checklist/" data-track-event="click-nav-checklist" data-track-title="Header Free Checklist Link">Free Checklist</a>
         <span class="badge" id="updated-badge">Updated: —</span>
         <a class="cta-link" href="#starter-pack">Starter Pack</a>
       </div>
@@ -59,31 +60,32 @@
       </p>
       <article class="hero-cta" aria-label="Self-Hosted AI Starter Pack">
         <p class="hero-cta-copy">
-          <strong>Want the ready-to-run Docker configs?</strong>
-          3 Compose stacks (Ollama, n8n+Caddy, Local RAG), 3 n8n workflow JSONs &amp; a 25-point debug checklist.
+          <strong>Skip 10+ hours of Docker &amp; webhook debugging.</strong>
+          3 ready-to-run Compose stacks (Ollama, n8n+Caddy, Local RAG), 3 importable n8n JSON workflows &amp; the full 25-point troubleshooting guide.
         </p>
         <footer class="hero-cta-actions">
           <a class="button-primary" id="gumroad-hero-link" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=hero-cta&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer">Get $9 Starter Pack →</a>
-          <a class="hero-cta-more" id="hero-details-link" href="#starter-pack">What's inside</a>
+          <a class="hero-cta-more" id="hero-details-link" href="checklist/" data-track-event="click-hero-free-checklist" data-track-title="Hero Free Checklist Link">Read 7 fixes free →</a>
         </footer>
-        <details class="preview-details">
-          <summary>Preview inside (zero fluff, real files included)</summary>
+        <details class="preview-details" open>
+          <summary>Exact files included in the $9 ZIP (one-time payment · instant download)</summary>
           <div class="preview-grid">
             <div class="preview-col">
-              <strong>3 Docker Compose Stacks</strong>
+              <strong>3 Production Docker Compose Stacks + <code>.env.example</code></strong>
               <ul>
-                <li><code>stack-1-local-ai-chat</code> (Ollama + Open WebUI)</li>
-                <li><code>stack-2-n8n-ai-automation</code> (n8n + Caddy HTTPS)</li>
-                <li><code>stack-3-local-rag-workspace</code> (Local RAG stack)</li>
+                <li><code>stack-1-local-ai-chat</code> — Ollama + Open WebUI</li>
+                <li><code>stack-2-n8n-ai-automation</code> — n8n + Postgres + Caddy HTTPS</li>
+                <li><code>stack-3-local-rag-workspace</code> — Qdrant + AnythingLLM</li>
               </ul>
-              <strong>Plus:</strong> 3 importable n8n workflow JSONs, 24-tool CSV comparison matrix &amp; printable PDF guide.
+              <strong>Also included:</strong> 3 importable n8n AI workflows (<code>.json</code>), 24-tool SaaS CSV matrix &amp; printable PDF handbook.
             </div>
             <div class="preview-col">
-              <strong>Sample Checklist Item (#7 of 25)</strong>
+              <strong>Try Before You Buy (Fix #7 of 25)</strong>
               <blockquote class="preview-sample">
-                <strong>Watch out for <code>/v1</code> suffix mismatches &amp; context-length limits.</strong>
-                Native Ollama endpoints use <code>http://ollama:11434</code>, while OpenAI-compatible SDKs require <code>http://ollama:11434/v1</code> + dummy key. Since <code>/v1</code> clients cannot override <code>num_ctx</code> per request, set <code>OLLAMA_CONTEXT_LENGTH</code> on the server or pin <code>PARAMETER num_ctx</code> in a Modelfile.
+                <strong><code>/v1</code> suffix mismatches &amp; silent 4k context truncation.</strong>
+                Native Ollama uses <code>http://ollama:11434</code>; OpenAI SDKs need <code>http://ollama:11434/v1</code> + dummy key. Since <code>/v1</code> clients cannot override <code>num_ctx</code> per request, set <code>OLLAMA_CONTEXT_LENGTH</code> on the server or pin <code>PARAMETER num_ctx</code> in a Modelfile.
               </blockquote>
+              <p class="muted-small" style="margin: 0.45rem 0 0;"><a href="checklist/" data-track-event="click-preview-free-checklist" data-track-title="Preview Free Checklist Link">Read 7 of the 25 fixes free →</a> · Free v1.x updates included.</p>
             </div>
           </div>
         </details>
@@ -274,28 +276,31 @@
           </footer>
         </article>
       </div>
-      <p class="disclosure-note" id="hosting-disclosure">Disclosure: Some hosting links above may include partner or affiliate links at no extra cost to you.</p>
+      <p class="disclosure-note" id="hosting-disclosure">Independent picks based on self-hosting cost and Docker support. (No affiliate links active yet.)</p>
     </section>
 
     <section class="cta-grid" id="starter-pack" aria-label="Resources and sponsorship">
       <article class="panel panel-featured">
-        <span class="panel-eyebrow">Builder Bundle · Zero Fluff</span>
+        <span class="panel-eyebrow">Builder Bundle · One-Time $9</span>
         <h2 id="gumroad-title">Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
-        <p id="gumroad-desc">Skip the Docker &amp; webhook rabbit holes: 24-tool SaaS replacement matrix, 3 battle-tested Docker Compose stacks (Ollama+Open WebUI, n8n+Caddy, Local RAG), 3 importable n8n workflow JSONs, and our 25-point troubleshooting checklist.</p>
-        <a class="button-primary" id="gumroad-link" href="https://gumroad.com/" target="_blank" rel="noopener noreferrer">Get the $9 Starter Pack →</a>
+        <p id="gumroad-desc">Save a weekend of Docker &amp; webhook debugging: 3 copy-paste Docker Compose stacks (Ollama+Open WebUI, n8n+Postgres+Caddy, Qdrant+AnythingLLM), 3 importable n8n workflow JSONs, 24-tool SaaS CSV matrix, and the full 25-point troubleshooting guide. One-time $9 · instant ZIP + PDF · free v1.x updates.</p>
+        <div class="panel-actions">
+          <a class="button-primary" id="gumroad-link" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=leaderboard&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer">Get the $9 Starter Pack →</a>
+          <a class="button-secondary" href="checklist/" data-track-event="click-footer-free-checklist" data-track-title="Footer Free Checklist Link">Free 7-Fix Sample →</a>
+        </div>
       </article>
 
       <article class="panel" id="sponsor-panel">
-        <span class="panel-eyebrow" id="sponsor-eyebrow">Transparent Sponsorship · Self-Hosted Builders</span>
-        <h2 id="sponsor-title">Sponsor Top Row or Comparison Guides</h2>
-        <p id="sponsor-desc">Reach developers actively comparing self-hosted AI, local LLM, RAG, and workflow automation stacks. Flat monthly pricing, clear Sponsored label, zero tracking scripts.</p>
+        <span class="panel-eyebrow" id="sponsor-eyebrow">Open Directory · Community Maintained</span>
+        <h2 id="sponsor-title">Suggest a Tool or Sponsor Future Updates</h2>
+        <p id="sponsor-desc">Know a self-hosted AI, RAG, or automation repo missing from the 24-tool leaderboard? Submit it for free—or reach out privately if you want to support upcoming comparisons and Docker stacks.</p>
         <ul class="sponsor-tiers" id="sponsor-tiers">
-          <li><strong>Leaderboard Top Row</strong> — <span class="tier-price">$49 / mo</span><span class="tier-detail">Pinned at row #1 of the live leaderboard with your tool description &amp; direct link.</span></li>
-          <li><strong>Comparison Guides Slot</strong> — <span class="tier-price">$79 / mo</span><span class="tier-detail">Featured partner callout across all 6 comparison guides + homepage.</span></li>
+          <li><strong>Free Tool Submission</strong> — <span class="tier-price">$0</span><span class="tier-detail">Open a quick GitHub issue with the repo URL, license, and SaaS it replaces.</span></li>
+          <li><strong>Early Partner / Sponsor</strong> — <span class="tier-price">Open Slots</span><span class="tier-detail">Featured label on the leaderboard or guides. Zero tracking scripts, cancel anytime.</span></li>
         </ul>
         <div class="panel-actions">
-          <a class="button-primary" id="sponsor-book-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Book a Sponsor Slot →</a>
-          <a class="button-secondary" id="submit-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Submit a Free Tool</a>
+          <a class="button-primary" id="submit-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Submit a Free Tool</a>
+          <a class="button-secondary" id="sponsor-book-link" href="https://github.com/tianguozhiwen/ai-radar-hub/issues/new" target="_blank" rel="noopener noreferrer">Inquire About Sponsoring</a>
         </div>
       </article>
     </section>

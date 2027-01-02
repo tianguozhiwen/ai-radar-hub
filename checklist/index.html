@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Free Docker, Ollama &amp; n8n Troubleshooting Checklist (2027) — AI Radar Hub</title>
+  <meta name="description" content="7 high-frequency Docker networking, Ollama /v1 context truncation, and n8n webhook bug fixes—free sample from the 25-point self-hosting checklist.">
+  <link rel="canonical" href="https://tianguozhiwen.github.io/ai-radar-hub/checklist/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tianguozhiwen.github.io/ai-radar-hub/checklist/">
+  <meta property="og:title" content="7 Free Docker, Ollama &amp; n8n Self-Hosting Fixes (2027)">
+  <meta property="og:description" content="Fix Connection Refused, silent 4k context truncation, localhost webhooks, Cloudflare 403s, and exposed VPS ports in minutes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Radar Hub", "item": "https://tianguozhiwen.github.io/ai-radar-hub/"}, {"@type": "ListItem", "position": 2, "name": "Free Troubleshooting Checklist", "item": "https://tianguozhiwen.github.io/ai-radar-hub/checklist/"}]}</script>
+  <script data-goatcounter="https://airadarhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <div>
+          <a class="brand-home" href="../">AI Radar Hub</a>
+          <p class="subtitle">Free sample: 7 real-world fixes for self-hosted Docker, Ollama &amp; n8n.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="nav-link" href="../">Leaderboard</a>
+        <a class="nav-link" href="../compare/">Comparisons</a>
+        <a class="nav-link" href="../alternatives/">Alternatives</a>
+        <span class="badge">Updated: 2026-12-28</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="../">AI Radar Hub</a></li>
+        <li><a href="./" aria-current="page">Free Checklist</a></li>
+      </ol>
+    </nav>
+
+    <section class="intro-card">
+      <span class="panel-eyebrow">Free Sample · 7 of 25 Production Fixes</span>
+      <h1 class="page-h1">Docker, Ollama &amp; n8n Troubleshooting Checklist (2027)</h1>
+      <p class="intro-note">Every fix below comes from real errors hit when self-hosting local LLMs, reverse proxies, and webhooks. Bookmark this page—or grab the full $9 Starter Pack with all 25 fixes plus 3 ready-to-run Compose stacks and 3 n8n workflow JSONs.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="fixes-heading">
+      <h2 id="fixes-heading">7 Fixes That Save Hours on Day 1</h2>
+      <div class="verdict-grid">
+        <article class="panel">
+          <h3>1. Never use localhost inside Docker to reach host Ollama</h3>
+          <p>Inside a container, localhost points to the container itself. Use http://host.docker.internal:11434 (or http://ollama:11434 if both live on the same Compose network). Test from inside the container first with `docker exec -it n8n wget -qO- http://host.docker.internal:11434/api/tags`.</p>
+        </article>
+        <article class="panel">
+          <h3>2. Add extra_hosts on Linux Docker Engine</h3>
+          <p>macOS/Windows Docker Desktop maps host.docker.internal automatically; Linux does not. Add `extra_hosts: [&quot;host.docker.internal:host-gateway&quot;]` to your n8n, Dify, or AnythingLLM Compose service.</p>
+        </article>
+        <article class="panel">
+          <h3>3. Bind host Ollama to 0.0.0.0 (not 127.0.0.1)</h3>
+          <p>Set `OLLAMA_HOST=0.0.0.0:11434` (macOS: `launchctl setenv OLLAMA_HOST &quot;0.0.0.0&quot;` then restart; Linux systemd: `systemctl edit ollama`). On UFW hosts, allow Docker bridge access: `sudo ufw allow in on docker0 to any port 11434`.</p>
+        </article>
+        <article class="panel">
+          <h3>4. Fix /v1 suffix mismatches &amp; silent 4k context truncation</h3>
+          <p>Native Ollama uses `http://ollama:11434`; OpenAI-compatible SDKs require `http://ollama:11434/v1` + a dummy API key. Because `/v1` clients cannot override `num_ctx` per request, set `OLLAMA_CONTEXT_LENGTH` on the server or pin `PARAMETER num_ctx` in a Modelfile. Confirm with `ollama ps`.</p>
+        </article>
+        <article class="panel">
+          <h3>5. Stop n8n webhooks sticking to localhost:5678</h3>
+          <p>Set `N8N_HOST`, `WEBHOOK_URL=https://n8n.yourdomain.com/` (keep the trailing slash), and `N8N_PROXY_HOPS=1` behind Caddy/Nginx. Remember `/webhook-test/...` only works while listening in the editor—real callers must hit `/webhook/...` with the workflow Active.</p>
+        </article>
+        <article class="panel">
+          <h3>6. Fix Cloudflare 403 Bot Fight Mode on incoming webhooks</h3>
+          <p>In Cloudflare → Security → WAF → Custom rules, match URI Path starts with `/webhook/` and set Action to Skip (Super Bot Fight Mode / Managed Rules) so Stripe, GitHub, and Telegram POST payloads are not blocked.</p>
+        </article>
+        <article class="panel">
+          <h3>7. Never expose 5432, 6333, or 11434 to 0.0.0.0 on a VPS</h3>
+          <p>Docker port mappings bypass common UFW rules. Bind internal services to `127.0.0.1:PORT:PORT` or omit `ports:` entirely so only containers on the shared Docker network can reach Postgres, Qdrant, and Ollama.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-grid" aria-label="Upgrade to full Starter Pack">
+      <article class="panel panel-featured">
+        <span class="panel-eyebrow">Want All 25 Fixes + Copy-Paste Configs?</span>
+        <h2>Self-Hosted AI &amp; Automation Starter Pack ($9)</h2>
+        <p>Includes the <strong>remaining 18 fixes</strong> (permissions, <code>N8N_ENCRYPTION_KEY</code> backups, Postgres migration, 60s LLM timeouts, swap/OOM, strict JSON mode), <strong>3 Docker Compose stacks</strong> (Ollama+Open WebUI, n8n+Postgres+Caddy, Qdrant+AnythingLLM), <strong>3 importable n8n workflows</strong>, and the <strong>24-tool CSV matrix</strong>.</p>
+        <div class="panel-actions">
+          <a class="button-primary" href="https://tianguo6.gumroad.com/l/self-hosted-ai-starter-pack?utm_source=ai-radar-hub&amp;utm_medium=checklist-page&amp;utm_campaign=starter-pack" target="_blank" rel="noopener noreferrer" data-track-event="click-gumroad-checklist" data-track-title="Gumroad CTA from Free Checklist">Get the Full $9 Pack →</a>
+          <a class="button-secondary" href="../">← Browse 24-Tool Leaderboard</a>
+        </div>
+      </article>
+
+      <article class="panel">
+        <span class="panel-eyebrow">Still Picking Your Stack?</span>
+        <h2>Compare Self-Hosted Tools First</h2>
+        <p>Check live GitHub stars, licenses, RAM footprint, and SaaS savings across 6 head-to-head comparisons and 8 SaaS alternative guides.</p>
+        <div class="panel-actions">
+          <a class="button-secondary" href="../compare/">View Comparisons →</a>
+          <a class="button-secondary" href="../alternatives/">Browse Alternatives →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>AI Radar Hub · Weekly GitHub-tracked open-source AI directory.</p>
+      <p><a href="../">← Back to Full 24-Tool Leaderboard</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("a[data-track-event]");
+      if (!target) return;
+      const path = target.dataset.trackEvent;
+      const title = target.dataset.trackTitle || path;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    });
+  </script>
+</body>
+</html>
